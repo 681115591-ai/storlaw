@@ -1,0 +1,1365 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>STORLAW</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600&family=Playfair+Display:wght@600;700&family=Noto+Serif+Thai:wght@600;700&display=swap">
+<style>
+/* Layout: law-firm style site. White header with monogram and underlined top nav, full-width dusk-skyline hero with a translucent navy title box,
+   joined bordered practice-area cells, light footer. Palette: deep navy + brushed gold. Inner pages open with a navy banner and gold rule. */
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --surface-2: #eef2f7;
+  --fg: #0f2342;
+  --muted: #566580;
+  --line: #dbe2ec;
+  --navy: #0f2a52;
+  --link: #1d4f91;
+  --gold: #b8934a;
+  --gold-text: #8a6a22;
+  --gold-grad: linear-gradient(180deg, #e3c985 0%, #b8934a 100%);
+  --purple: #16335f;
+  --purple-soft: #e6ecf6;
+  --cyan: #8a6a22;
+  --cyan-soft: #f7f0dd;
+  --good: #137a4b;
+  --good-soft: #def5e9;
+  --bad: #b42335;
+  --bad-soft: #fde6e9;
+  --warn: #8a5a00;
+  --warn-soft: #fff2d6;
+  --grad: linear-gradient(180deg, #1b3d70 0%, #0f2a52 100%);
+  --hero: linear-gradient(125deg, #071a36 0%, #0f2a52 60%, #1b3f75 100%);
+  --shadow: 0 1px 2px rgba(15,35,66,.06), 0 6px 18px rgba(15,35,66,.06);
+  --f-head: "Playfair Display", "Noto Serif Thai", Georgia, serif;
+  --f-body: "Noto Sans Thai", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #060e1c; --surface: #0d1a30; --surface-2: #13233f; --fg: #e8eef8; --muted: #9fb0cb; --line: #1f3558;
+    --link: #8ab4ee; --gold: #c9a65c; --gold-text: #dcc27e; --purple: #8ab4ee; --purple-soft: #14284a; --cyan: #dcc27e; --cyan-soft: #2a2410;
+    --good: #5fdc9e; --good-soft: #0f3a2b; --bad: #ff8a99; --bad-soft: #4a1823; --warn: #ffcf70; --warn-soft: #43320c;
+    --grad: linear-gradient(180deg, #2a5fae 0%, #1b4687 100%);
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 6px 18px rgba(0,0,0,.3);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #060e1c; --surface: #0d1a30; --surface-2: #13233f; --fg: #e8eef8; --muted: #9fb0cb; --line: #1f3558;
+  --link: #8ab4ee; --gold: #c9a65c; --gold-text: #dcc27e; --purple: #8ab4ee; --purple-soft: #14284a; --cyan: #dcc27e; --cyan-soft: #2a2410;
+  --good: #5fdc9e; --good-soft: #0f3a2b; --bad: #ff8a99; --bad-soft: #4a1823; --warn: #ffcf70; --warn-soft: #43320c;
+  --grad: linear-gradient(180deg, #2a5fae 0%, #1b4687 100%);
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 6px 18px rgba(0,0,0,.3);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 16px; line-height: 1.75; }
+h1, h2, h3, h4 { font-family: var(--f-head); line-height: 1.4; margin: 0; text-wrap: balance; font-weight: 700; }
+p { margin: 0; }
+a { color: var(--link); }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+svg.i { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* header */
+.hd { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40; background: var(--surface); border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 41; background: var(--surface); }
+.hd-in { display: flex; align-items: stretch; gap: 20px; min-height: 80px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--fg); align-self: center; }
+.brand svg { width: 56px; height: 42px; flex: none; }
+.brand b { font-family: var(--f-head); font-size: 27px; letter-spacing: .04em; line-height: 1; }
+.navwrap { margin-left: auto; display: flex; }
+.nav { display: flex; align-items: stretch; gap: 0; }
+.nav a > svg { display: none; }
+.nav a { display: flex; align-items: center; gap: 6px; white-space: nowrap; padding: 0 9px; color: var(--fg); text-decoration: none; font-weight: 500; font-size: 14px; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.nav a:hover { color: var(--gold-text); }
+.nav a[aria-current="page"] { color: var(--gold-text); border-bottom-color: var(--gold); }
+.nav a .tick { display: inline-flex; color: var(--muted); }
+.nav a .tick svg { width: 14px; height: 14px; stroke-width: 2.2; }
+.nav a .tick.ok { color: var(--good); }
+.tools { display: flex; align-items: center; gap: 8px; }
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; font-size: 14px; }
+.icon-btn:hover { background: var(--surface-2); }
+.menu-btn { display: none; width: 42px; height: 42px; padding: 0; }
+.prog { background: var(--surface-2); border-bottom: 1px solid var(--line); font-size: 13.5px; color: var(--muted); }
+.prog-in { display: flex; align-items: center; gap: 14px; padding-block: 8px; }
+.prog .meter { flex: 1; max-width: 460px; }
+.prog b { color: var(--fg); min-width: 38px; }
+.scrim { position: fixed; inset: 0; background: rgba(5,10,30,.5); z-index: 30; display: none; }
+.scrim.on { display: block; }
+.meter { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.meter > i { display: block; height: 100%; background: var(--gold-grad); border-radius: 99px; transition: width .5s ease; }
+.meter-row { display: flex; justify-content: space-between; font-size: 13.5px; color: var(--muted); }
+
+.view { animation: rise .4s ease both; min-width: 0; }
+.vin { display: flex; flex-direction: column; gap: 22px; padding-block: 30px 48px; min-width: 0; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .view { animation: none; } .meter > i { transition: none; } }
+
+/* hero */
+.hero-band { position: relative; min-height: 470px; display: flex; align-items: center; overflow: hidden; background: var(--hero); }
+.hero-bg, .hero-shade { position: absolute; inset: 0; }
+.hero-bg svg { width: 100%; height: 100%; display: block; }
+.hero-shade { background: linear-gradient(180deg, rgba(6,18,40,.45), rgba(6,18,40,.15) 50%, rgba(6,18,40,.5)); }
+.hero-in { position: relative; display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; padding-block: 56px; width: 100%; }
+.hero-box { background: rgba(12,32,66,.76); backdrop-filter: blur(3px); padding: 26px 40px; border-radius: 4px; max-width: 780px; border: 1px solid rgba(224,195,125,.4); }
+.hero-box h1 { color: #fff; font-size: clamp(26px, 4.4vw, 44px); font-weight: 600; letter-spacing: .02em; margin-top: 6px; }
+.hero-box p { color: #d7e2f5; margin-top: 10px; }
+.hero-note { background: rgba(12,32,66,.74); color: #dbe6f8; font-size: 14.5px; padding: 8px 16px; border-radius: 4px; max-width: 640px; }
+.eyebrow { font-family: var(--f-body); font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-text); font-weight: 600; display: block; }
+.hero-box .eyebrow, .banner .eyebrow { color: #e3c985; }
+.cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 24px; border-radius: 4px; border: 1px solid rgba(255,255,255,.08); background: var(--grad); color: #fff; font-weight: 600; font-size: 16px; text-decoration: none; box-shadow: 0 4px 12px rgba(15,35,66,.25); transition: transform .15s, box-shadow .15s; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15,35,66,.32); }
+.btn.big { padding: 16px 34px; min-width: 230px; font-size: 17px; }
+.btn.gold { background: var(--gold-grad); color: #0f2342; border-color: rgba(0,0,0,.08); }
+.btn.alt { background: var(--surface); color: var(--fg); border: 1px solid var(--line); box-shadow: none; }
+.btn.alt:hover { background: var(--surface-2); }
+.btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; font-size: 14px; }
+.btn-ghost:hover { background: var(--surface-2); }
+
+/* banner for inner pages */
+.banner { background: var(--hero); color: #fff; border-radius: 8px; border-bottom: 4px solid var(--gold); padding: 26px 32px; display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 18px; align-items: center; overflow: hidden; }
+.banner h1 { color: #fff; font-size: clamp(26px, 3.8vw, 38px); }
+.banner .sec-title p { color: #c9d8f1; }
+.art svg { width: 100%; height: auto; display: block; }
+.sec-title { display: flex; flex-direction: column; gap: 4px; }
+.sec-title p { color: var(--muted); max-width: 64ch; }
+.sec-center { text-align: center; margin-bottom: 18px; }
+.sec-center h2 { font-size: clamp(22px, 3vw, 30px); margin-top: 4px; }
+.sec-center::after { content: ""; display: block; width: 56px; height: 3px; background: var(--gold); margin: 12px auto 0; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 26px; box-shadow: var(--shadow); min-width: 0; }
+.card h2 { font-size: 22px; margin-bottom: 10px; }
+.card h3 { font-size: 18px; margin-bottom: 8px; }
+.card h4 { font-size: 15px; color: var(--gold-text); margin-bottom: 4px; font-family: var(--f-body); font-weight: 600; }
+.card p + p { margin-top: 10px; }
+.card.welcome { border-left: 4px solid var(--gold); }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.grid.two { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+/* practice areas */
+.areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.topic { display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 16px; align-content: start; text-decoration: none; color: var(--fg); background: var(--surface); padding: 24px; transition: background .18s; min-width: 0; }
+.topic:hover { background: var(--surface-2); }
+.topic .ico { grid-row: 1 / span 3; width: 52px; height: 52px; border: 1.5px solid var(--navy); border-radius: 6px; color: var(--navy); display: grid; place-items: center; }
+:root[data-theme="dark"] .topic .ico { border-color: var(--purple); color: var(--purple); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .topic .ico { border-color: var(--purple); color: var(--purple); } }
+.topic h3 { font-size: 17px; margin-bottom: 4px; }
+.topic p { color: var(--muted); font-size: 14.5px; line-height: 1.65; }
+.topic .st { margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.topic .st.ok { color: var(--good); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 4px 12px; border-radius: 4px; background: var(--surface-2); font-size: 14px; }
+.chip.p { background: var(--purple-soft); color: var(--purple); font-weight: 500; }
+.chip.c { background: var(--cyan-soft); color: var(--gold-text); font-weight: 500; }
+ul.clean { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+ul.clean li { padding-left: 26px; position: relative; }
+ul.clean li::before { content: ""; position: absolute; left: 4px; top: .7em; width: 8px; height: 8px; transform: rotate(45deg); background: var(--gold); }
+.tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.tab { border: 1px solid var(--line); background: var(--surface); padding: 9px 18px; border-radius: 4px; font-weight: 500; font-size: 14.5px; white-space: nowrap; }
+.tab:hover { background: var(--surface-2); }
+.tab[aria-selected="true"] { background: var(--grad); color: #fff; border-color: var(--gold); box-shadow: inset 0 -3px 0 var(--gold); }
+.callout { border-radius: 6px; padding: 14px 18px; background: var(--cyan-soft); color: var(--fg); display: flex; gap: 12px; }
+.callout.warn { background: var(--warn-soft); }
+.callout.good { background: var(--good-soft); }
+.callout.bad { background: var(--bad-soft); }
+.callout b { font-family: var(--f-head); font-weight: 600; }
+.callout > svg { margin-top: 3px; color: var(--gold-text); }
+.callout.warn > svg { color: var(--warn); }
+.fields { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.field { background: var(--surface-2); border-radius: 6px; padding: 14px 16px; min-width: 0; }
+.field h4 { display: flex; gap: 8px; align-items: center; }
+.field p, .field li { font-size: 15.5px; }
+.field.alert { background: var(--bad-soft); }
+.field.alert h4 { color: var(--bad); }
+.field.safe { background: var(--good-soft); }
+.field.safe h4 { color: var(--good); }
+.src { font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-top: 4px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.stepper { counter-reset: s; display: flex; flex-direction: column; gap: 12px; margin: 14px 0 0; padding: 0; list-style: none; }
+.stepper li { counter-increment: s; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px 16px; }
+.stepper li::before { content: counter(s); width: 36px; height: 36px; border-radius: 50%; background: var(--grad); color: #fff; font-family: var(--f-head); font-weight: 700; display: grid; place-items: center; border: 1px solid var(--gold); }
+.emerg { border: 2px solid var(--bad); }
+.emerg h2 { color: var(--bad); }
+.hotline { display: inline-flex; gap: 8px; align-items: baseline; font-family: var(--f-head); font-weight: 700; font-size: 28px; color: var(--bad); }
+.choice { text-align: left; width: 100%; display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; background: var(--surface); border: 2px solid var(--line); border-radius: 6px; }
+.choice:hover { border-color: var(--gold); }
+.choice[aria-pressed="true"] { border-color: var(--gold); background: var(--cyan-soft); }
+.choice .tag { font-family: var(--f-head); font-weight: 700; color: var(--gold-text); }
+.result { border-radius: 6px; padding: 16px 18px; margin-top: 12px; }
+.result.good { background: var(--good-soft); }
+.result.bad { background: var(--bad-soft); }
+.result h4 { color: inherit; font-size: 16px; }
+details.acc { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); padding: 0 18px; }
+details.acc + details.acc { margin-top: 10px; }
+details.acc summary { cursor: pointer; padding: 14px 0; font-family: var(--f-head); font-weight: 600; font-size: 16.5px; list-style: none; display: flex; align-items: center; gap: 12px; }
+details.acc summary::-webkit-details-marker { display: none; }
+details.acc summary::after { content: "+"; margin-left: auto; font-size: 22px; color: var(--gold-text); }
+details.acc[open] summary::after { content: "–"; }
+details.acc > div { padding: 0 0 16px; display: flex; flex-direction: column; gap: 10px; }
+.num { width: 30px; height: 30px; border-radius: 4px; background: var(--purple-soft); color: var(--purple); display: grid; place-items: center; font-size: 14px; flex: none; font-weight: 700; }
+.pager { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-top: 8px; }
+.gate { display: flex; gap: 18px; align-items: flex-start; }
+.gate .ico { width: 52px; height: 52px; border-radius: 6px; background: var(--purple-soft); color: var(--purple); display: grid; place-items: center; flex: none; }
+.gate .ico svg { width: 26px; height: 26px; }
+
+/* quiz */
+.qwrap { display: flex; flex-direction: column; gap: 18px; }
+.qtop { display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 14.5px; color: var(--muted); }
+.qtop b { color: var(--fg); font-family: var(--f-head); }
+.qdots { display: flex; flex-wrap: wrap; gap: 6px; }
+.qdot { width: 34px; height: 34px; border-radius: 4px; border: 1px solid var(--line); background: var(--surface); font-size: 13px; font-weight: 600; }
+.qdot.ans { background: var(--purple-soft); border-color: var(--purple); color: var(--purple); }
+.qdot.cur { background: var(--grad); color: #fff; border-color: var(--gold); }
+.qq { font-family: var(--f-head); font-size: 19px; font-weight: 600; line-height: 1.6; }
+.opts { display: flex; flex-direction: column; gap: 10px; }
+.opt { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: start; text-align: left; padding: 13px 16px; border-radius: 6px; border: 2px solid var(--line); background: var(--surface); }
+.opt:hover { border-color: var(--gold); }
+.opt .l { width: 30px; height: 30px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; font-weight: 700; font-family: var(--f-body); font-size: 14px; }
+.opt[aria-checked="true"] { border-color: var(--gold); background: var(--cyan-soft); }
+.opt[aria-checked="true"] .l { background: var(--grad); color: #fff; }
+.opt.ok { border-color: var(--good); background: var(--good-soft); }
+.opt.ok .l { background: var(--good); color: #fff; }
+.opt.no { border-color: var(--bad); background: var(--bad-soft); }
+.opt.no .l { background: var(--bad); color: #fff; }
+.qnav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; align-items: center; }
+.score-ring { --p: 0; width: 150px; height: 150px; border-radius: 50%; background: conic-gradient(var(--gold) calc(var(--p) * 1%), var(--surface-2) 0); display: grid; place-items: center; flex: none; }
+.score-ring > div { width: 118px; height: 118px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; text-align: center; line-height: 1.2; }
+.score-ring b { font-family: var(--f-head); font-size: 34px; }
+.score-ring small { color: var(--muted); display: block; font-size: 13px; }
+.score-top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+.kpis { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+.kpi { padding: 10px 16px; border-radius: 4px; font-weight: 600; }
+.kpi.g { background: var(--good-soft); color: var(--good); }
+.kpi.b { background: var(--bad-soft); color: var(--bad); }
+.bars { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; }
+.bar-row { display: grid; grid-template-columns: 96px minmax(0, 1fr) 56px; gap: 12px; align-items: center; font-size: 15px; }
+.bar { height: 22px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+.bar > i { display: block; height: 100%; border-radius: 4px; }
+.bar.pre > i { background: var(--gold); }
+.bar.post > i { background: var(--navy); }
+:root[data-theme="dark"] .bar.post > i { background: var(--purple); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bar.post > i { background: var(--purple); } }
+.review { display: flex; flex-direction: column; gap: 14px; }
+.rv { border: 1px solid var(--line); border-radius: 6px; padding: 16px; background: var(--surface); display: flex; flex-direction: column; gap: 10px; }
+.rv.ok { border-left: 6px solid var(--good); }
+.rv.no { border-left: 6px solid var(--bad); }
+.expl { background: var(--surface-2); border-radius: 6px; padding: 10px 14px; font-size: 15px; }
+
+.ref { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center; }
+.ref .u { font-size: 13.5px; color: var(--muted); word-break: break-all; }
+.credit { background: var(--hero); color: #fff; border-radius: 8px; border-bottom: 4px solid var(--gold); padding: 26px; }
+.credit-flex { margin-top: 14px; display: flex; gap: 26px; align-items: center; }
+.credit-photo { margin: 0; flex: 0 0 170px; }
+.credit-photo img { display: block; width: 170px; height: 227px; object-fit: cover; object-position: 50% 15%; border-radius: 22px; border: 3px solid var(--gold); box-shadow: 0 10px 28px rgba(0,0,0,.35); }
+.credit-body { flex: 1 1 auto; min-width: 0; }
+@media (max-width: 560px) { .credit-flex { flex-direction: column; align-items: flex-start; } }
+.credit h2 { color: #fff; }
+.credit dl { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 6px 14px; margin: 12px 0 0; }
+.credit dt { color: #b9c9e6; }
+.credit dd { margin: 0; font-weight: 500; }
+
+/* footer */
+.ft { background: var(--surface-2); border-top: 1px solid var(--line); }
+.ft-in { display: grid; grid-template-columns: 1.2fr 1fr 1.3fr; gap: 32px; padding-block: 34px 22px; }
+.ft h4 { font-size: 16px; margin-bottom: 10px; }
+.ft p, .ft li { font-size: 14.5px; color: var(--muted); }
+.ft ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.ft a { color: var(--fg); text-decoration: none; }
+.ft a:hover { color: var(--gold-text); text-decoration: underline; }
+.ft-base { border-top: 1px solid var(--line); padding-block: 14px; font-size: 13px; color: var(--muted); }
+
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 30px); background: var(--navy); color: #fff; padding: 14px 22px; border-radius: 6px; box-shadow: 0 12px 30px rgba(0,0,0,.35); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 60; max-width: calc(100vw - 32px); display: flex; gap: 10px; align-items: center; border: 1px solid var(--gold); }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+.toast svg { color: #e3c985; }
+
+@media (max-width: 1320px) {
+  .menu-btn { display: inline-flex; }
+  #themeTxt { display: none; }
+  .navwrap { position: absolute; top: 100%; left: 0; right: 0; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: var(--shadow); display: none; padding: 6px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); margin: 0; }
+  .navwrap.open { display: block; }
+  .nav { flex-direction: column; }
+  .nav a { padding: 14px 4px; border-bottom: 1px solid var(--line); margin: 0; }
+  .nav a[aria-current="page"] { border-bottom-color: var(--line); border-left: 3px solid var(--gold); padding-left: 12px; }
+  .tools { margin-left: auto; }
+  .navwrap { margin-left: 0; }
+}
+@media (max-width: 1020px) {
+  .menu-btn { display: inline-flex; }
+  #themeTxt { display: none; }
+  .navwrap { position: absolute; top: 100%; left: 0; right: 0; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: var(--shadow); display: none; padding: 6px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); margin: 0; }
+  .navwrap.open { display: block; }
+  .nav { flex-direction: column; }
+  .nav a { padding: 14px 4px; border-bottom: 1px solid var(--line); margin: 0; }
+  .nav a[aria-current="page"] { border-bottom-color: var(--line); border-left: 3px solid var(--gold); padding-left: 12px; }
+  .tools { margin-left: auto; }
+  .navwrap { margin-left: 0; }
+  .areas { grid-template-columns: minmax(0, 1fr); }
+  .ft-in { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+}
+@media (max-width: 640px) {
+  .banner { grid-template-columns: minmax(0, 1fr); padding: 22px; }
+  .art { max-width: 210px; }
+  .hero-band { min-height: 440px; }
+  .hero-box { padding: 20px 22px; }
+  .btn.big { min-width: 0; width: 100%; }
+  .hero-in .cta { width: 100%; }
+  .brand b { font-size: 22px; }
+  .brand svg { width: 46px; height: 36px; }
+  .hd-in { min-height: 68px; gap: 10px; }
+}
+@media (max-width: 520px) {
+  .card { padding: 18px; }
+  .bar-row { grid-template-columns: 70px minmax(0, 1fr) 48px; gap: 8px; }
+  .credit dl { grid-template-columns: 1fr; }
+  .ref { grid-template-columns: 1fr; }
+}
+
+/* refined, rounded surfaces */
+.hero-box { border-radius: 28px; padding: 32px 46px; background: linear-gradient(160deg, rgba(20,46,90,.7), rgba(9,24,52,.62)); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); border: 1px solid rgba(255,255,255,.2); box-shadow: 0 24px 60px rgba(3,10,28,.45), inset 0 1px 0 rgba(255,255,255,.16); }
+.hero-note { border-radius: 99px; padding: 9px 24px; background: rgba(12,32,66,.58); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.16); }
+.btn, .btn-ghost, .icon-btn { border-radius: 99px; }
+.btn.big { padding: 16px 38px; }
+.card { border-radius: 22px; box-shadow: 0 1px 2px rgba(15,35,66,.04), 0 14px 36px rgba(15,35,66,.07); }
+.card.welcome { border-left: 1px solid var(--line); }
+.banner, .credit { border-radius: 26px; border-bottom: 0; }
+.areas { background: none; border: 0; gap: 18px; }
+.topic { border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 1px 2px rgba(15,35,66,.04), 0 10px 28px rgba(15,35,66,.06); transition: transform .2s, box-shadow .2s, border-color .2s; }
+.topic:hover { background: var(--surface); transform: translateY(-4px); border-color: var(--gold); box-shadow: 0 18px 40px rgba(15,35,66,.12); }
+.topic .ico { border-radius: 16px; border-width: 1px; background: var(--surface-2); }
+.chip, .tab, .kpi { border-radius: 99px; }
+.bar, .bar > i { border-radius: 99px; }
+.callout, .field, .rv, .stepper li, details.acc, .choice, .opt, .result, .expl, .gate .ico { border-radius: 16px; }
+.num, .qdot { border-radius: 11px; }
+.toast { border-radius: 18px; }
+
+.is-locked { display: none !important; }
+.avg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-top: 14px; }
+.tile { background: var(--surface-2); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; min-width: 0; }
+.tile b { font-family: var(--f-head); font-size: 30px; line-height: 1.25; }
+.tile small { color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+
+/* cursor-following emboss / tilt */
+:root { --glint: rgba(201,162,77,.24); --fxsh: rgba(10,30,70,.24); --glow: rgba(201,162,77,.12); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --glint: rgba(170,200,255,.16); --fxsh: rgba(0,0,0,.55); --glow: rgba(120,170,255,.10); } }
+:root[data-theme="dark"] { --glint: rgba(170,200,255,.16); --fxsh: rgba(0,0,0,.55); --glow: rgba(120,170,255,.10); }
+.fx { position: relative; }
+.fx-on { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.012) !important; transition: none !important; z-index: 2; will-change: transform;
+  box-shadow: var(--sx, 0px) var(--sy, 16px) 38px var(--fxsh), 0 2px 6px var(--fxsh), inset 0 1px 0 rgba(255,255,255,.3) !important; }
+.glint { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .2s; z-index: 1;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), var(--glint), transparent 62%); }
+.fx-on > .glint { opacity: 1; }
+.banner .glint, .hero-box .glint, .credit .glint, .btn:not(.alt):not(.gold) .glint { background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.22), transparent 62%); }
+.btn.gold .glint { background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.45), transparent 62%); }
+.cursor-glow { position: fixed; left: 0; top: 0; width: 320px; height: 320px; margin: -160px 0 0 -160px; border-radius: 50%; pointer-events: none; z-index: 4; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(circle, var(--glow), transparent 65%); }
+
+/* slides viewer */
+.slides .tabs { margin: 14px 0 16px; }
+.sl-stage { position: relative; display: flex; align-items: center; gap: 10px; }
+.sl-view { flex: 1 1 auto; min-width: 0; padding: 0; border: 1px solid var(--line); background: var(--navy); border-radius: 20px; overflow: hidden; cursor: zoom-in; box-shadow: 0 14px 36px rgba(15,35,66,.18); }
+.sl-view img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 670; object-fit: contain; background: #0b1c3a; }
+.sl-arrow { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font-size: 26px; line-height: 1; cursor: pointer; box-shadow: var(--shadow); }
+.sl-arrow:hover { background: var(--surface-2); }
+.sl-cap { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin-top: 12px; }
+.sl-cap b { font-weight: 600; }
+.sl-cap span { color: var(--muted); font-size: 14px; white-space: nowrap; }
+.sl-thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.sl-dot { min-width: 38px; height: 38px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; font-size: 14px; cursor: pointer; }
+.sl-dot[aria-current="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+.sl-note { margin: 14px 0 0; font-size: 13.5px; color: var(--muted); }
+.sl-big { position: fixed; inset: 0; z-index: 200; background: rgba(6,14,30,.92); display: flex; align-items: center; justify-content: center; gap: 12px; padding: 20px; cursor: zoom-out; }
+.sl-big figure { margin: 0; max-width: min(1200px, 100%); }
+.sl-big img { display: block; max-width: 100%; max-height: 80vh; border-radius: 16px; margin: 0 auto; }
+.sl-big figcaption { color: #dbe6f7; text-align: center; margin-top: 10px; font-size: 15px; }
+.sl-big .sl-arrow { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.25); }
+.sl-x { position: absolute; top: 14px; right: 16px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.12); color: #fff; font-size: 26px; cursor: pointer; }
+@media (max-width: 640px) { .sl-arrow { width: 36px; height: 36px; font-size: 22px; } .sl-stage { gap: 6px; } .sl-cap { flex-direction: column; gap: 2px; } }
+
+/* ETA summary */
+.eta { display: grid; gap: 18px; min-width: 0; }
+.eta-hero { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 22px; align-items: center; }
+.eta-hero img, .eta-split img { width: 100%; height: auto; border-radius: 20px; display: block; }
+.eta-split { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 22px; align-items: center; }
+.eta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 14px; }
+.eta-grid.two { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.eta-box { background: var(--surface-2); border: 1px solid var(--line); border-radius: 18px; padding: 18px; min-width: 0; }
+.eta-box h4 { font-size: 16px; color: var(--fg); margin: 0 0 2px; }
+.eta-box p { margin: 6px 0 0; }
+.eta-sub { color: var(--gold-text); font-size: 13.5px; font-weight: 600; }
+.eta-tag { display: inline-block; background: var(--navy); color: #fff; border-radius: 999px; padding: 2px 11px; font-size: 12.5px; font-weight: 600; margin-bottom: 8px; width: fit-content; }
+.eta-box.ok { border-left: 4px solid var(--good); } .eta-box.no { border-left: 4px solid var(--bad); } .eta-box.warn { border-left: 4px solid var(--gold); }
+.eta-table { display: grid; gap: 10px; margin-top: 14px; }
+.eta-row { display: grid; grid-template-columns: 150px 96px minmax(0, 1fr); gap: 14px; align-items: start; background: var(--surface-2); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+.eta-row .eta-tag { margin: 0; text-align: center; }
+.lsrc a { word-break: break-all; font-size: 14px; }
+.eta-src { margin: 12px 0 0; padding-left: 22px; display: grid; gap: 8px; }
+@media (max-width: 760px) { .eta-hero, .eta-split { grid-template-columns: 1fr; } .eta-row { grid-template-columns: 1fr; gap: 6px; } .eta-row .eta-tag { justify-self: start; } }
+</style>
+
+<header class="hd">
+  <div class="wrap hd-in">
+    <a class="brand" href="#home" aria-label="STORLAW หน้าแรก">
+      <svg viewBox="0 0 64 48" aria-hidden="true"><path d="M5 38L34 11" stroke="#b8934a" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M25 9h11v11" stroke="#b8934a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="4" y="44" font-family="Playfair Display, Georgia, serif" font-weight="800" font-size="40" fill="currentColor">SL</text></svg>
+      <b>STORLAW</b>
+    </a>
+    <div class="navwrap" id="side"><nav class="nav" id="nav" aria-label="เมนูหลัก"></nav></div>
+    <div class="tools">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="สลับโหมดสว่างและมืด"><svg class="i" viewBox="0 0 24 24" id="themeIcon"></svg><span id="themeTxt">โหมดมืด</span></button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="เปิดเมนู" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="prog"><div class="wrap prog-in"><span>ความคืบหน้าการเรียน</span><div class="meter" role="progressbar" aria-label="ความคืบหน้าการเรียน" aria-valuemin="0" aria-valuemax="100" id="sideBar"><i></i></div><b id="sidePct">0%</b></div></div>
+<div class="scrim" id="scrim"></div>
+<main class="main"><div class="view" id="view" tabindex="-1"></div></main>
+<footer class="ft">
+  <div class="wrap ft-in">
+    <div><h4>STORLAW</h4><p>ห้องเรียนรู้ดิจิทัลอย่างปลอดภัย รายวิชา DBT467 กฎหมาย จริยธรรม และการจัดการความปลอดภัยของข้อมูลทางดิจิทัล</p><div style="margin-top:12px"><button class="btn-ghost" id="resetBtn" type="button">รีเซ็ต</button></div></div>
+    <div><h4>แผนผังเว็บไซต์</h4><ul><li><a href="#home">หน้าแรก</a></li><li><a href="#law">กฎหมายดิจิทัล</a></li><li><a href="#ethics">จริยธรรมดิจิทัล</a></li><li><a href="#security">ความปลอดภัยดิจิทัล</a></li><li><a href="#case">กรณีศึกษา</a></li><li><a href="#quiz">แบบทดสอบ</a></li><li><a href="#refs">แหล่งอ้างอิงและเครดิต</a></li></ul></div>
+    <div><h4>ช่องทางที่ควรรู้</h4><ul><li>ศูนย์ AOC สายด่วน 1441 รับเรื่องหลอกลวงออนไลน์ตลอด 24 ชั่วโมง</li><li>สำนักงาน PDPC ศูนย์บริการ 1111 (ตามคู่มือ PDPA ปี 2565)</li><li>ผู้จัดทำ: นายปรัชชวิน ตันหยง</li></ul></div>
+  </div>
+  <div class="wrap"><div class="ft-base">เนื้อหาใช้เพื่อการเรียนรู้ ไม่ใช่คำปรึกษาทางกฎหมาย</div></div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+<script>
+(function () {
+  "use strict";
+  var KEY = "dsc-dbt467-v1", THEME = "dsc-theme";
+  var TODAY = "20 พฤศจิกายน 2569";
+
+  /* ---------- icons ---------- */
+  var P = {
+    home: '<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    law: '<path d="M12 3v18M5 21h14M6 7h12"/><path d="M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/>',
+    ethics: '<path d="M12 21s-7-4.6-9.3-9A5.2 5.2 0 0 1 12 6a5.2 5.2 0 0 1 9.3 6c-2.3 4.4-9.3 9-9.3 9z"/>',
+    security: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+    case: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>',
+    quiz: '<circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>',
+    refs: '<path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1z"/><path d="M5 19a2 2 0 0 1 2-2h12"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    right: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    left: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+    ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>',
+    warn: '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/>',
+    moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
+    phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
+  };
+  function ic(n, extra) { return '<svg class="i" viewBox="0 0 24 24" ' + (extra || "") + '>' + P[n] + '</svg>'; }
+
+  /* ---------- pages meta ---------- */
+  var PAGES = [
+    { id: "home", n: "หน้าแรก", en: "HOME", ic: "home" },
+    { id: "law", n: "กฎหมายดิจิทัล", en: "DIGITAL LAW", ic: "law", step: "law" },
+    { id: "ethics", n: "จริยธรรมดิจิทัล", en: "DIGITAL ETHICS", ic: "ethics", step: "ethics" },
+    { id: "security", n: "ความปลอดภัยดิจิทัล", en: "DIGITAL SECURITY", ic: "security", step: "security" },
+    { id: "case", n: "กรณีศึกษา", en: "CASE STUDY", ic: "case", step: "case" },
+    { id: "quiz", n: "แบบทดสอบ", en: "QUIZ", ic: "quiz" },
+    { id: "refs", n: "แหล่งอ้างอิงและเครดิต", en: "REFERENCES & CREDITS", ic: "refs" }
+  ];
+  var STEPS = ["pre", "law", "ethics", "security", "case", "post"];
+
+  /* ---------- state ---------- */
+  var S = { done: {}, quiz: {}, chap: {} };
+  try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); if (o && o.done) S = o; if (!S.quiz) S.quiz = {}; if (!S.chap) S.chap = {}; } } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  var ui = { lawTab: 0, secTab: 0, caseTab: 0, eth: {}, dec: {}, q: { phase: "menu", type: null, i: 0, ans: [] }, pending: null, cq: {}, sl: { d: 0, i: 0 } };
+  function pct() { var c = 0; STEPS.forEach(function (s) { if (S.done[s]) c++; }); return Math.round(c / STEPS.length * 100); }
+
+  /* ---------- content: quiz ---------- */
+  var QUIZ = {
+    pre: { title: "แบบทดสอบก่อนเรียน (Pre-test)", qs: [
+      { q: "PDPA คือกฎหมายเกี่ยวกับเรื่องใด?", o: ["การคุ้มครองข้อมูลส่วนบุคคล", "การจดทะเบียนบริษัท", "การเก็บภาษีออนไลน์", "การคุ้มครองลิขสิทธิ์เพลง"], a: 0, e: "PDPA คือพ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 ว่าด้วยการเก็บ ใช้ และเปิดเผยข้อมูลที่ระบุตัวบุคคลได้" },
+      { q: "ข้อใดเป็นข้อมูลส่วนบุคคลที่ชัดเจนที่สุด?", o: ["สภาพอากาศวันนี้", "ชื่อ-นามสกุลพร้อมเบอร์โทรศัพท์ของลูกค้า", "จำนวนสินค้าทั้งหมดในร้าน", "ชื่อแอปที่ใช้ขายของ"], a: 1, e: "ข้อมูลที่ทำให้ระบุตัวบุคคลได้ ไม่ว่าทางตรงหรือทางอ้อม ถือเป็นข้อมูลส่วนบุคคล เช่น ชื่อคู่กับเบอร์โทร" },
+      { q: "ข้อใดจัดเป็นข้อมูลส่วนบุคคลที่อ่อนไหว?", o: ["ข้อมูลสุขภาพ", "ชื่อเล่น", "สีที่ชอบ", "เวลาที่เข้าใช้เว็บ"], a: 0, e: "ข้อมูลสุขภาพเป็นข้อมูลอ่อนไหว เช่นเดียวกับเชื้อชาติ ศาสนา ความเห็นทางการเมือง ข้อมูลพันธุกรรม และข้อมูลชีวภาพ" },
+      { q: "Phishing คืออะไร?", o: ["การสำรองข้อมูลอัตโนมัติ", "การหลอกให้กดลิงก์หรือกรอกข้อมูลสำคัญโดยแอบอ้างเป็นองค์กรที่น่าเชื่อถือ", "การอัปเดตแอปพลิเคชัน", "การลดราคาสินค้าแบบแฟลชเซล"], a: 1, e: "Phishing คือการแอบอ้างเป็นธนาคาร บริษัทขนส่ง หรือหน่วยงานต่าง ๆ เพื่อหลอกเอารหัสผ่าน OTP หรือข้อมูลบัตร" },
+      { q: "ร้านค้าออนไลน์ควรทำอะไรก่อนเก็บเบอร์โทรศัพท์ของลูกค้า?", o: ["เก็บไว้ก่อนแล้วค่อยบอกทีหลัง", "แจ้งว่าเก็บไปเพื่ออะไร และเก็บเท่าที่จำเป็น", "ซื้อรายชื่อเพิ่มจากร้านอื่น", "โพสต์เบอร์ลงกลุ่มสาธารณะ"], a: 1, e: "หลักสำคัญคือแจ้งวัตถุประสงค์ให้เจ้าของข้อมูลทราบ และเก็บเท่าที่จำเป็นต่อการใช้งานจริง" },
+      { q: "การจ้างคนเขียนรีวิวปลอมเพื่อดันยอดขาย เป็นเรื่องใด?", o: ["กลยุทธ์การตลาดที่ดี", "การไม่ซื่อสัตย์ต่อผู้บริโภค ผิดจริยธรรม", "สิทธิที่ทำได้เสมอ", "การรักษาความปลอดภัย"], a: 1, e: "รีวิวปลอมทำให้ผู้ซื้อตัดสินใจจากข้อมูลเท็จ จึงเป็นการโฆษณาที่ไม่ซื่อสัตย์ และอาจมีผลทางกฎหมายอื่นด้วย" },
+      { q: "รหัสผ่านแบบใดปลอดภัยที่สุด?", o: ["12345678", "ชื่อกับวันเกิดของตัวเอง", "ยาว ผสมอักษร ตัวเลข สัญลักษณ์ และไม่ซ้ำกับเว็บอื่น", "รหัสเดียวกันทุกบัญชีจะได้จำง่าย"], a: 2, e: "รหัสผ่านยาว คาดเดายาก และไม่ซ้ำกันในแต่ละบัญชี ช่วยลดความเสียหายเมื่อบัญชีใดบัญชีหนึ่งรั่วไหล" },
+      { q: "ถ้ารู้ตัวว่าถูกหลอกให้โอนเงิน ควรทำสิ่งแรกคืออะไร?", o: ["รอดูว่ามิจฉาชีพจะติดต่อมาอีกไหม", "ติดต่อธนาคารและสายด่วน AOC 1441 ทันที", "โพสต์ด่าในโซเชียลก่อน", "โอนเพิ่มเพื่อขอเงินคืน"], a: 1, e: "ความเร็วสำคัญมาก เพราะเงินมักถูกโอนต่อเป็นทอด ๆ การแจ้งธนาคารและ 1441 เร็วช่วยเพิ่มโอกาสระงับธุรกรรม" },
+      { q: "ได้รับ SMS แจ้งพัสดุตกค้าง พร้อมลิงก์ที่ไม่คุ้นเคย ควรทำอย่างไร?", o: ["กดลิงก์ทันทีเพราะกลัวพัสดุหาย", "ส่งต่อให้เพื่อนช่วยกดดู", "ไม่กดลิงก์ และตรวจสอบจากแอปหรือเว็บทางการของผู้ให้บริการขนส่งโดยตรง", "ตอบกลับพร้อมส่งข้อมูลบัตรประชาชน"], a: 2, e: "ข้อความที่เร่งให้รีบกดลิงก์เป็นสัญญาณเตือนของ Phishing ควรตรวจสอบผ่านช่องทางทางการที่เราเปิดเองเท่านั้น" },
+      { q: "ตามกฎหมายธุรกรรมทางอิเล็กทรอนิกส์ ข้อความที่อยู่ในรูปข้อมูลอิเล็กทรอนิกส์ จะถูกปฏิเสธผลทางกฎหมายเพียงเพราะเหตุนั้นได้หรือไม่?", o: ["ได้ เพราะไม่ใช่กระดาษ", "ไม่ได้ กฎหมายห้ามปฏิเสธผลทางกฎหมายเพียงเพราะอยู่ในรูปข้อมูลอิเล็กทรอนิกส์", "ได้ เฉพาะวันหยุด", "ได้ถ้าไม่มีลายเซ็นปากกา"], a: 1, e: "พ.ร.บ.ว่าด้วยธุรกรรมทางอิเล็กทรอนิกส์ พ.ศ. 2544 รับรองสถานะทางกฎหมายของข้อมูลอิเล็กทรอนิกส์ (มาตรา 7)" }
+    ] },
+    post: { title: "แบบทดสอบหลังเรียน (Post-test)", qs: [
+      { q: "ข้อใดไม่ใช่สิทธิของเจ้าของข้อมูลส่วนบุคคลตาม PDPA?", o: ["สิทธิเพิกถอนความยินยอม", "สิทธิขอเข้าถึงและขอรับสำเนาข้อมูลของตนเอง", "สิทธิขอดูข้อมูลส่วนบุคคลของลูกค้าคนอื่นในร้านเดียวกัน", "สิทธิขอให้แก้ไขข้อมูลของตนให้ถูกต้อง"], a: 2, e: "สิทธิตาม PDPA เป็นสิทธิเกี่ยวกับข้อมูลของ \"ตนเอง\" ไม่ได้ให้สิทธิเข้าถึงข้อมูลของบุคคลอื่น" },
+      { q: "\"ผู้ควบคุมข้อมูลส่วนบุคคล\" คือใคร?", o: ["คนที่ถูกเก็บข้อมูลเท่านั้น", "บุคคลหรือนิติบุคคลที่มีอำนาจตัดสินใจเกี่ยวกับการเก็บ ใช้ หรือเปิดเผยข้อมูลส่วนบุคคล", "ผู้ให้บริการอินเทอร์เน็ต", "ตำรวจไซเบอร์"], a: 1, e: "เจ้าของร้านที่ตัดสินใจว่าจะเก็บข้อมูลลูกค้าอะไรและนำไปใช้อย่างไร จัดเป็นผู้ควบคุมข้อมูลส่วนบุคคล" },
+      { q: "ร้านขายเสื้อราคา 99 บาท ขอสำเนาบัตรประชาชนของลูกค้าทุกคนก่อนส่งของ ควรประเมินว่าอย่างไร?", o: ["ทำได้ เพราะยิ่งมีข้อมูลมากยิ่งดี", "เกินความจำเป็น ควรเก็บเฉพาะข้อมูลที่ใช้จัดส่งและชำระเงินจริง", "ทำได้ถ้าเก็บไว้ในไลน์ส่วนตัว", "ทำได้ถ้าลูกค้าไม่ถาม"], a: 1, e: "หลักการเก็บข้อมูลเท่าที่จำเป็น: สำเนาบัตรประชาชนมีความเสี่ยงสูงและไม่จำเป็นต่อการขายเสื้อทั่วไป" },
+      { q: "ร้านค้าพบว่าข้อมูลลูกค้ารั่วไหล ควรทำอย่างไรเป็นหลัก?", o: ["ปิดเงียบ รอให้เรื่องหายไปเอง", "ประเมินผลกระทบ อุดช่องโหว่ และแจ้งเหตุตามที่กฎหมายกำหนดโดยเร็ว (โดยทั่วไปภายใน 72 ชั่วโมงนับแต่ทราบเหตุ)", "ลบข้อความในแชตลูกค้าทั้งหมด", "ย้ายไปใช้ชื่อร้านใหม่"], a: 1, e: "PDPA กำหนดให้ผู้ควบคุมข้อมูลแจ้งเหตุละเมิดต่อสำนักงาน PDPC โดยเร็วและโดยทั่วไปภายใน 72 ชั่วโมง และแจ้งเจ้าของข้อมูลหากมีความเสี่ยงสูง" },
+      { q: "ข้อใดเป็นสัญญาณเตือนของเว็บไซต์ร้านค้าปลอม?", o: ["มีนโยบายความเป็นส่วนตัวชัดเจน", "ชื่อโดเมนสะกดแปลกจากแบรนด์จริง ราคาถูกผิดปกติ และให้โอนเข้าบัญชีบุคคลทั่วไป", "มีช่องทางติดต่อหลายช่องทาง", "มีรีวิวจากหลายแหล่งที่ตรวจสอบได้"], a: 1, e: "โดเมนแปลก ราคาถูกเกินจริง และบังคับโอนเข้าบัญชีส่วนตัว เป็นรูปแบบที่พบบ่อยในเว็บปลอม" },
+      { q: "พนักงานขายได้ไฟล์เบอร์ลูกค้าของร้าน แล้วส่งให้เพื่อนที่ทำธุรกิจอื่นไว้โปรโมต ถือว่าอย่างไร?", o: ["ไม่เป็นไร เพราะเป็นเบอร์ของร้านเอง", "ไม่เหมาะสม เพราะนำข้อมูลไปใช้เกินวัตถุประสงค์ที่แจ้งและไม่ได้รับความยินยอม", "เหมาะสม ถ้าเพื่อนสัญญาว่าจะไม่บอกใคร", "เหมาะสม ถ้าได้ค่าตอบแทน"], a: 1, e: "ข้อมูลที่เก็บไว้เพื่อวัตถุประสงค์หนึ่ง ต้องไม่ถูกนำไปใช้หรือเปิดเผยเกินขอบเขต โดยไม่แจ้งหรือขอความยินยอมตามที่กฎหมายกำหนด" },
+      { q: "รหัสผ่านที่เคยรั่วจากเว็บหนึ่งถูกนำไปลองล็อกอินกับอีกหลายเว็บ วิธีป้องกันที่ได้ผลที่สุดคือ?", o: ["เปลี่ยนเป็นตัวพิมพ์ใหญ่ทั้งหมด", "ใช้รหัสผ่านไม่ซ้ำกันทุกบัญชี และเปิดการยืนยันตัวตนสองชั้น", "จดรหัสผ่านไว้ในแชตกลุ่ม", "ใช้ชื่อร้านเป็นรหัส"], a: 1, e: "การใช้รหัสซ้ำทำให้บัญชีหนึ่งรั่วแล้วลามไปทุกบัญชี การไม่ใช้ซ้ำร่วมกับ 2FA ช่วยตัดความเสี่ยงนี้" },
+      { q: "ถ้าถูกหลอกโอนเงินออนไลน์ ข้อใดคือขั้นตอนแรกที่ควรทำ?", o: ["เก็บหลักฐานไว้ก่อนค่อยโทรหาธนาคารสัปดาห์หน้า", "หยุดโอนเงินและหยุดติดต่อกับมิจฉาชีพ แล้วติดต่อธนาคารเพื่อขอระงับธุรกรรมโดยเร็ว", "ขอโทษมิจฉาชีพแล้วโอนเพิ่ม", "ลบแชตทั้งหมดเพื่อความสบายใจ"], a: 1, e: "ต้องหยุดความเสียหายก่อน แล้วรีบแจ้งธนาคาร จากนั้นจึงเปลี่ยนรหัสผ่าน เก็บหลักฐาน และแจ้งเหตุต่อหน่วยงานที่เกี่ยวข้อง" },
+      { q: "ในกรณีศึกษา พนักงานส่งรหัสผ่านให้คนที่อ้างว่าเป็นผู้ให้บริการระบบ จุดอ่อนหลักคือข้อใด?", o: ["คอมพิวเตอร์เครื่องเก่า", "ไม่มีขั้นตอนยืนยันตัวตนผู้ติดต่อ และพนักงานไม่ได้รับการอบรมเรื่องการหลอกลวงแบบ Social Engineering", "อินเทอร์เน็ตช้า", "ลูกค้าสั่งของมากเกินไป"], a: 1, e: "ช่องโหว่ใหญ่คือ \"คน\" และ \"กระบวนการ\" ไม่ใช่เทคโนโลยีอย่างเดียว บริการจริงจะไม่ขอรหัสผ่านทางข้อความ" },
+      { q: "ลายมือชื่ออิเล็กทรอนิกส์มีไว้เพื่ออะไร?", o: ["ตกแต่งเอกสารให้สวยงาม", "ระบุตัวเจ้าของลายมือชื่อ และแสดงว่าเจ้าของยอมรับข้อความในข้อมูลอิเล็กทรอนิกส์นั้น", "ลดขนาดไฟล์", "ป้องกันไวรัสทุกชนิด"], a: 1, e: "ตามพ.ร.บ.ธุรกรรมทางอิเล็กทรอนิกส์ ลายมือชื่ออิเล็กทรอนิกส์ใช้ระบุตัวและแสดงเจตนายอมรับข้อความนั้น" }
+    ] }
+  };
+
+  /* ---------- content: law ---------- */
+  var LAW = [
+    { tab: "PDPA", title: "พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA)", url: "https://www.pdpc.or.th", org: "สำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล (PDPC)",
+      sum: "ประกาศในราชกิจจานุเบกษาเมื่อวันที่ 27 พฤษภาคม 2562 และมีผลบังคับใช้ครบทุกมาตราตั้งแต่วันที่ 1 มิถุนายน 2565 เป็นกฎหมายที่กำหนดสิทธิของเจ้าของข้อมูล และหน้าที่ขององค์กรหรือร้านค้าที่เก็บข้อมูลของคนอื่น",
+      easy: "พูดง่าย ๆ คือ ข้อมูลของเราเป็นของเรา ใครจะเก็บ ใช้ หรือเอาไปบอกต่อ ต้องบอกเราก่อนว่าทำไปทำไม และต้องเก็บรักษาให้ปลอดภัย",
+      blocks: [
+        { h: "ข้อมูลส่วนบุคคลคืออะไร", p: "คือข้อมูลเกี่ยวกับบุคคลที่ทำให้ระบุตัวบุคคลนั้นได้ ไม่ว่าทางตรงหรือทางอ้อม แต่ไม่รวมข้อมูลของผู้ถึงแก่กรรมโดยเฉพาะ เช่น ชื่อ ที่อยู่ เบอร์โทร อีเมล ประวัติการสั่งซื้อที่โยงถึงตัวบุคคลได้", chips: ["ชื่อ-นามสกุล", "เบอร์โทรศัพท์", "ที่อยู่จัดส่ง", "อีเมล", "ประวัติการสั่งซื้อ"] },
+        { h: "ข้อมูลที่อ่อนไหว ต้องระวังเป็นพิเศษ", p: "เช่น เชื้อชาติ ความเห็นทางการเมือง ความเชื่อทางศาสนา พฤติกรรมทางเพศ ข้อมูลสุขภาพ ข้อมูลพันธุกรรม และข้อมูลชีวภาพ (เช่น ลายนิ้วมือ) การเก็บข้อมูลกลุ่มนี้มีเงื่อนไขเข้มงวดกว่าข้อมูลทั่วไป" },
+        { h: "สิทธิของเจ้าของข้อมูล", list: ["ได้รับแจ้งว่าข้อมูลถูกเก็บและใช้เพื่ออะไร", "เพิกถอนความยินยอมที่เคยให้ไว้", "ขอเข้าถึงและขอรับสำเนาข้อมูลของตนเอง", "ขอให้โอนย้ายข้อมูลไปยังผู้ควบคุมรายอื่น", "คัดค้านการเก็บ ใช้ หรือเปิดเผยข้อมูล", "ขอให้ลบหรือทำลายข้อมูล", "ขอให้ระงับการใช้ข้อมูล", "ขอให้แก้ไขข้อมูลให้ถูกต้องและเป็นปัจจุบัน"] },
+        { h: "หน้าที่ของผู้ควบคุมข้อมูล (เจ้าของร้าน)", p: "ผู้ควบคุมข้อมูลคือบุคคลหรือนิติบุคคลที่มีอำนาจตัดสินใจเกี่ยวกับการเก็บ รวบรวม ใช้ หรือเปิดเผยข้อมูล ส่วนผู้ประมวลผลข้อมูลคือผู้ที่ทำตามคำสั่งหรือในนามของผู้ควบคุม เช่น บริษัทระบบหลังร้านที่รับเก็บข้อมูลให้", list: ["แจ้งวัตถุประสงค์และรายละเอียดก่อนหรือขณะเก็บข้อมูล", "เก็บเท่าที่จำเป็นกับวัตถุประสงค์ที่แจ้งไว้", "ใช้หรือเปิดเผยตามวัตถุประสงค์ที่แจ้ง หรือเมื่อได้รับความยินยอม/มีฐานตามกฎหมาย", "จัดให้มีมาตรการรักษาความมั่นคงปลอดภัยที่เหมาะสม", "แจ้งเหตุข้อมูลรั่วไหลต่อ PDPC โดยเร็ว (โดยทั่วไปภายใน 72 ชั่วโมงนับแต่ทราบเหตุ) และแจ้งเจ้าของข้อมูลหากมีความเสี่ยงสูง"] }
+      ],
+      ex: "ร้านขายเครื่องสำอางออนไลน์เก็บชื่อ ที่อยู่ และเบอร์ลูกค้าเพื่อจัดส่งสินค้า ร้านต้องแจ้งลูกค้าว่าเก็บเพื่อจัดส่งและติดต่อเรื่องออเดอร์ ถ้าต่อมาอยากส่งโปรโมชันเพิ่มเติม ต้องแจ้งวัตถุประสงค์นี้และขอความยินยอมตามเงื่อนไข ลูกค้าถอนความยินยอมได้เมื่อไรก็ได้",
+      know: ["ถ้าเราเป็นลูกค้า เรามีสิทธิถามร้านว่าเก็บข้อมูลอะไรของเราไว้บ้าง", "ถ้าเราเป็นเจ้าของร้าน ต้องมีประกาศความเป็นส่วนตัวที่อ่านเข้าใจง่าย", "ร้านเล็กหรือขายผ่านโซเชียลก็ต้องดูแลข้อมูลลูกค้า ไม่ได้ยกเว้นเพียงเพราะเป็นธุรกิจขนาดเล็ก", "สอบถามหรือร้องเรียน PDPC ได้ที่ศูนย์บริการ 1111 (ตามคู่มือ PDPA สำหรับประชาชน ฉบับ 23 มิถุนายน 2565)"] },
+    { tab: "พ.ร.บ.คอมพิวเตอร์", title: "พ.ร.บ.ว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์ พ.ศ. 2550", url: "https://ratchakitcha.soc.go.th", org: "ราชกิจจานุเบกษา (ฉบับที่ 2 พ.ศ. 2560 ประกาศวันที่ 24 มกราคม 2560)",
+      sum: "กฎหมายที่กำหนดความผิดจากการใช้คอมพิวเตอร์และระบบเครือข่ายในทางที่ผิด ฉบับเดิมออกใช้ พ.ศ. 2550 และแก้ไขเพิ่มเติมเป็นฉบับที่ 2 พ.ศ. 2560 เพื่อให้ทันกับพฤติกรรมออนไลน์ที่เปลี่ยนไป",
+      easy: "เปรียบเหมือนกฎจราจรของโลกออนไลน์ ห้ามเข้าระบบหรือบัญชีของคนอื่นโดยไม่ได้รับอนุญาต ห้ามแอบเปลี่ยนหรือทำลายข้อมูลของคนอื่น และห้ามส่งข้อมูลโดยปกปิดหรือปลอมต้นทางเพื่อรบกวนผู้อื่น",
+      blocks: [
+        { h: "วัตถุประสงค์โดยสรุป", p: "ป้องกันและปราบปรามการใช้ระบบคอมพิวเตอร์เป็นเครื่องมือก่อความเสียหาย ทั้งต่อตัวระบบ ข้อมูล และผู้ใช้งานทั่วไป" },
+        { h: "พฤติกรรมที่อาจเข้าข่ายความผิด (ตัวอย่างเชิงการเรียนรู้)", list: ["เข้าถึงระบบหรือบัญชีของผู้อื่นโดยไม่มีสิทธิ เช่น ใช้รหัสผ่านที่ได้มาจากการหลอกลวง", "ส่งข้อมูลหรืออีเมลโดยปกปิดหรือปลอมแปลงแหล่งที่มา เพื่อรบกวนการใช้ระบบของผู้อื่นโดยปกติสุข (เช่น ส่งสแปมจำนวนมากแบบปลอมต้นทาง)", "ทำให้ข้อมูลหรือระบบของผู้อื่นเสียหาย เปลี่ยนแปลง หรือใช้งานไม่ได้", "นำเข้าข้อมูลที่เป็นเท็จหรือปลอมเข้าสู่ระบบ จนอาจก่อความเสียหายแก่ผู้อื่น"] },
+        { h: "ใช้กับการหลอกลวงออนไลน์ได้อย่างไร", p: "ถ้ามิจฉาชีพสร้างเว็บปลอมเพื่อล่อให้กรอกรหัสผ่าน แล้วนำไปล็อกอินเข้าบัญชีของเหยื่อ พฤติกรรมนี้อาจเกี่ยวข้องกับทั้งการนำเข้าข้อมูลเท็จและการเข้าถึงระบบโดยไม่มีสิทธิ ซึ่งการพิจารณาว่าเข้าองค์ประกอบความผิดข้อใดเป็นหน้าที่ของพนักงานสอบสวนและศาล" }
+      ],
+      ex: "คนร้ายส่ง SMS ปลอมเป็นบริษัทขนส่งพร้อมลิงก์ไปเว็บปลอม ผู้เสียหายกรอกรหัสผ่านและ OTP คนร้ายนำไปล็อกอินแอปธนาคาร แล้วโอนเงินออก พฤติกรรมเช่นนี้อาจเข้าข่ายความผิดตามกฎหมายนี้ รวมถึงกฎหมายอาญาเรื่องฉ้อโกง",
+      know: ["กฎหมายมีการแก้ไขได้ ควรอ่านฉบับล่าสุดจากราชกิจจานุเบกษา", "เว็บนี้ไม่ได้ระบุเลขมาตราและอัตราโทษที่ยังไม่ได้ตรวจกับฉบับทางการ ควรอ้างอิงตัวบทเต็มเมื่อทำรายงานเชิงกฎหมาย", "การแชร์ข้อมูลเท็จหรือรหัสเข้าระบบของผู้อื่น แม้ตั้งใจแค่ขำ ก็อาจมีความรับผิดได้"] },
+    { tab: "ธุรกรรมอิเล็กทรอนิกส์", title: "พ.ร.บ.ว่าด้วยธุรกรรมทางอิเล็กทรอนิกส์ พ.ศ. 2544", url: "https://etda.or.th/getattachment/2afaac6e-d825-48d4-9207-66ef3db6002c/Digital-Law.aspx", org: "สำนักงานพัฒนาธุรกรรมทางอิเล็กทรอนิกส์ (ETDA) เอกสาร Digital Law",
+      sum: "กฎหมายที่รับรองสถานะทางกฎหมายของข้อมูลอิเล็กทรอนิกส์ ลายมือชื่ออิเล็กทรอนิกส์ และธุรกรรมออนไลน์ ฉบับแรก พ.ศ. 2544 มีการแก้ไขเป็นฉบับที่ 2 พ.ศ. 2551 และฉบับที่ 3 พ.ศ. 2562",
+      easy: "ซื้อของ ทำสัญญา หรือยืนยันตัวตนทางออนไลน์ก็มีผลทางกฎหมายได้ ไม่ใช่แค่เอกสารกระดาษ ขอเพียงทำตามหลักเกณฑ์ที่กฎหมายกำหนด",
+      blocks: [
+        { h: "ธุรกรรมออนไลน์ใช้หลักฐานได้", p: "กฎหมายกำหนดไว้ (มาตรา 7) ว่าห้ามปฏิเสธการมีผลทางกฎหมายของข้อความ เพียงเพราะข้อความนั้นอยู่ในรูปข้อมูลอิเล็กทรอนิกส์ ดังนั้นแชต อีเมล และใบยืนยันคำสั่งซื้อ อาจนำมาใช้เป็นหลักฐานได้ ภายใต้เงื่อนไขของกฎหมาย" },
+        { h: "ลายมือชื่ออิเล็กทรอนิกส์", p: "คือสิ่งที่ใช้ระบุตัวเจ้าของลายมือชื่อที่เกี่ยวข้องกับข้อมูลอิเล็กทรอนิกส์ และแสดงว่าบุคคลนั้นยอมรับข้อความในข้อมูลนั้น กฎหมายแบ่งเป็นลายมือชื่อที่ตรงตามมาตรา 9 และลายมือชื่อที่เชื่อถือได้ตามมาตรา 26" },
+        { h: "ความน่าเชื่อถือของหลักฐานอิเล็กทรอนิกส์", p: "ศาลจะพิจารณาความน่าเชื่อถือจากวิธีการสร้าง เก็บรักษา และสื่อสารข้อมูล รวมถึงการรักษาความครบถ้วนและการระบุตัวผู้สร้างข้อมูล จึงควรเก็บหลักฐานไว้ในสภาพเดิมให้มากที่สุด" }
+      ],
+      ex: "ลูกค้าสั่งซื้อผ่านแชตและโอนเงินพร้อมส่งสลิป ต่อมาร้านปฏิเสธว่าไม่เคยรับออเดอร์ ลูกค้าเก็บภาพหน้าจอแชต วันเวลา ชื่อบัญชี และสลิปไว้ครบ หลักฐานเหล่านี้ช่วยยืนยันข้อเท็จจริงได้ ถ้าเก็บรักษาอย่างเหมาะสม",
+      know: ["เก็บแชต สลิป อีเมล และ URL ไว้เสมอเมื่อซื้อขายออนไลน์", "ระวังการใช้ลายมือชื่อหรือข้อมูลยืนยันตัวตนของคนอื่นโดยไม่ได้รับอนุญาต", "ไม่ใช่ทุกธุรกรรมที่ใช้รูปแบบอิเล็กทรอนิกส์ได้ ควรตรวจสอบข้อยกเว้นในกฎหมายและประกาศที่เกี่ยวข้อง"] }
+  ];
+
+  /* ---------- content: ethics ---------- */
+  var ETH = [
+    { h: "เคารพความเป็นส่วนตัว", p: "ข้อมูลที่ลูกค้าให้มาเพื่อซื้อของ ไม่ได้ให้เพื่อให้เราไปสืบ ติดตาม หรือเปิดเผย", d: "ก่อนถามข้อมูลลูกค้า ถามตัวเองว่า \"ถ้าไม่มีข้อมูลนี้ งานจะเสียไหม\" ถ้าไม่เสีย ก็ไม่ต้องเก็บ" },
+    { h: "ไม่นำข้อมูลลูกค้าไปใช้โดยไม่ได้รับอนุญาต", p: "ข้อมูลที่เก็บเพื่อจัดส่งสินค้า ไม่ควรถูกนำไปขายต่อ ส่งโฆษณาแปลกหน้า หรือแชร์ให้พาร์ตเนอร์โดยลูกค้าไม่รู้", d: "ถ้าจะใช้เพื่อเรื่องใหม่ ให้แจ้งวัตถุประสงค์ใหม่และให้ลูกค้าเลือกได้ว่าจะยอมหรือไม่" },
+    { h: "โฆษณาอย่างซื่อสัตย์ ไม่หลอกลวง", p: "ภาพสินค้า คุณสมบัติ และราคาต้องตรงกับของจริง ไม่ซ่อนเงื่อนไขสำคัญ ไม่สร้างความเร่งรีบเกินจริง", d: "ตัวอย่างที่ไม่ควรทำ: ขึ้นข้อความ \"เหลือ 1 ชิ้นสุดท้าย\" ทั้งที่มีสต็อกเต็ม" },
+    { h: "ไม่สร้างรีวิวปลอม", p: "รีวิวที่เขียนโดยคนที่ไม่เคยใช้สินค้า หรือซื้อรีวิวเพื่อดันคะแนน ทำให้คนอื่นตัดสินใจผิดพลาดและทำลายความไว้วางใจของตลาดทั้งหมด", d: "ทางที่ดี: ขอรีวิวจากลูกค้าจริง และยอมรับคำติชมเชิงลบเพื่อนำไปปรับปรุง" },
+    { h: "ไม่เผยแพร่ข้อมูลเท็จ", p: "การแชร์ข่าวปลอมหรือข้อมูลที่ยังไม่ตรวจสอบ ทำร้ายคนได้จริง โดยเฉพาะข่าวหลอกลวงการลงทุนหรือสินค้า", d: "ก่อนแชร์ ตรวจแหล่งที่มา วันที่ และเทียบกับหน่วยงานทางการอย่างน้อย 1 แหล่ง" },
+    { h: "เคารพลิขสิทธิ์รูปภาพและเนื้อหา", p: "ภาพถ่าย ข้อความ เพลง และแบบสินค้าที่มีเจ้าของ ไม่ควรหยิบมาใช้โดยไม่ได้รับอนุญาตหรือไม่ให้เครดิตตามเงื่อนไข", d: "เลือกใช้ภาพที่ถ่ายเอง ซื้อสิทธิ์ใช้งาน หรือใช้งานตามสัญญาอนุญาตที่ระบุชัด" }
+  ];
+
+  /* ---------- content: security ---------- */
+  var SEC = [
+    { t: "Phishing", th: "หลอกให้กดลิงก์", mean: "การแอบอ้างเป็นธนาคาร บริษัทขนส่ง หน่วยงานรัฐ หรือผู้ให้บริการ ส่งข้อความหรืออีเมลให้กดลิงก์ กรอกรหัสผ่าน หรือ OTP",
+      how: "ส่ง SMS อีเมล หรือข้อความแชตจำนวนมาก ใช้ภาษาเร่งรีบ เช่น \"บัญชีจะถูกระงับใน 24 ชั่วโมง\" ลิงก์จะพาไปหน้าที่หน้าตาเหมือนจริงเพื่อเก็บข้อมูล",
+      sign: ["เร่งให้รีบทำ ขู่ว่าจะเสียสิทธิ์", "ลิงก์สะกดแปลกหรือเป็นลิงก์ย่อ", "ผู้ส่งไม่ใช่ช่องทางทางการ", "ขอ OTP หรือรหัสผ่านทางข้อความ"],
+      imp: "สูญเสียบัญชีและเงิน ข้อมูลส่วนตัวถูกนำไปหลอกต่อ", prev: ["ไม่กดลิงก์จากข้อความที่ไม่ได้ร้องขอ", "เปิดแอปหรือเว็บทางการด้วยตัวเอง", "ไม่บอก OTP กับใครทั้งสิ้น"], act: "หยุดกรอกข้อมูล หากกรอกไปแล้วให้เปลี่ยนรหัสผ่านทันที และแจ้งธนาคารหากเกี่ยวข้องกับบัญชีเงิน" },
+    { t: "Fake Website", th: "เว็บไซต์ปลอม", mean: "เว็บที่ทำเลียนแบบร้านค้า ธนาคาร หรือบริการจริง เพื่อหลอกเก็บเงินหรือข้อมูล",
+      how: "จดโดเมนที่สะกดใกล้เคียงของจริง ก๊อปปี้ภาพและดีไซน์ ใช้โฆษณาในโซเชียลดึงคนเข้าเว็บ และให้โอนเงินเข้าบัญชีส่วนบุคคล",
+      sign: ["ชื่อโดเมนผิดเพี้ยนเล็กน้อย", "ราคาถูกผิดปกติ", "ไม่มีข้อมูลผู้ประกอบการที่ตรวจสอบได้", "ช่องทางชำระเงินมีแต่โอนเข้าบัญชีบุคคล"],
+      imp: "เสียเงินโดยไม่ได้สินค้า และข้อมูลบัตรหรือบัญชีอาจถูกเก็บไป", prev: ["พิมพ์ที่อยู่เว็บทางการเอง", "ตรวจสอบข้อมูลร้านจากหลายแหล่ง", "เลือกชำระเงินผ่านช่องทางที่มีการคุ้มครอง"], act: "หยุดโอน เก็บ URL ภาพหน้าจอ และสลิป แล้วติดต่อธนาคารและ AOC 1441" },
+    { t: "Data Breach", th: "ข้อมูลรั่วไหล", mean: "เหตุที่ข้อมูลส่วนบุคคลถูกเข้าถึง เปิดเผย หรือขโมยไปโดยไม่มีสิทธิ จากการโจมตี ความผิดพลาด หรือการกระทำของคนใน",
+      how: "เจาะระบบ ใช้รหัสที่รั่วมาแล้ว หลอกพนักงาน หรือเปิดสิทธิไฟล์ให้ใครก็ดูได้โดยไม่ตั้งใจ แล้วนำข้อมูลไปขายหรือใช้หลอกต่อ",
+      sign: ["มีลูกค้าได้รับข้อความแปลกที่รู้ข้อมูลเฉพาะของร้าน", "มีการล็อกอินจากที่ที่ไม่คุ้นเคย", "ข้อมูลหายหรือถูกแก้ไขโดยไม่ทราบสาเหตุ"],
+      imp: "ลูกค้าถูกหลอกซ้ำ ร้านเสียความน่าเชื่อถือ และอาจมีความรับผิดตามกฎหมายคุ้มครองข้อมูล", prev: ["เก็บข้อมูลเท่าที่จำเป็น", "จำกัดสิทธิการเข้าถึงตามหน้าที่", "เปิด 2FA และอัปเดตระบบสม่ำเสมอ", "สำรองข้อมูลและอบรมพนักงาน"], act: "ตัดการเข้าถึงที่ผิดปกติ ประเมินความเสียหาย อุดช่องโหว่ แจ้งเหตุตามกฎหมาย และแจ้งลูกค้าให้ระวัง" },
+    { t: "Password Attack", th: "การโจมตีรหัสผ่าน", mean: "การพยายามเข้าบัญชีโดยเดารหัส ลองรหัสจากข้อมูลที่รั่วไหลมาแล้ว หรือหลอกให้บอกรหัส",
+      how: "ใช้โปรแกรมลองรหัสยอดนิยมจำนวนมาก หรือนำคู่ชื่อผู้ใช้/รหัสผ่านที่รั่วจากเว็บหนึ่งไปลองกับเว็บอื่น (Credential Stuffing)",
+      sign: ["มีอีเมลแจ้งล็อกอินจากอุปกรณ์ใหม่ที่ไม่ใช่เรา", "ถูกล็อกบัญชีหลายครั้ง", "มีคำสั่งซื้อหรือการเปลี่ยนข้อมูลที่เราไม่ได้ทำ"],
+      imp: "บัญชีถูกยึด เงินหรือข้อมูลถูกใช้ และอาจลามไปบัญชีอื่นที่ใช้รหัสเดียวกัน", prev: ["รหัสผ่านยาวและไม่ซ้ำกันทุกบัญชี", "เปิดการยืนยันตัวตนสองชั้น (2FA)", "ใช้ตัวจัดการรหัสผ่านที่น่าเชื่อถือ"], act: "เปลี่ยนรหัสผ่านทันที ออกจากระบบทุกอุปกรณ์ ตรวจประวัติการใช้งาน และเปิด 2FA" },
+    { t: "Online Shopping Scam", th: "หลอกขายสินค้าออนไลน์", mean: "ร้านหรือบัญชีที่หลอกให้โอนเงินซื้อสินค้า แล้วไม่ส่งของ ส่งของไม่ตรงปก หรือหายตัวไป",
+      how: "สร้างเพจและรีวิวปลอม ใช้ราคาถูกมากเป็นเหยื่อล่อ ย้ายไปคุยในแชตส่วนตัว เร่งให้โอนทันที แล้วบล็อกผู้ซื้อ",
+      sign: ["ราคาถูกกว่าตลาดมาก", "ไม่ยอมใช้ระบบกลางหรือเก็บเงินปลายทาง", "บัญชีเพิ่งสร้างใหม่ รีวิวซ้ำ ๆ", "ปฏิเสธการวิดีโอคอลหรือแสดงของจริง"],
+      imp: "เสียเงิน เสียเวลา และอาจเสียข้อมูลส่วนตัวที่ให้ไว้ตอนสั่งซื้อ", prev: ["ซื้อผ่านแพลตฟอร์มที่มีระบบพักเงิน", "ตรวจประวัติร้านจากหลายแหล่ง", "ไม่โอนด่วนเพราะถูกกดดัน"], act: "เก็บแชต สลิป และหน้าประกาศขาย แล้วแจ้งธนาคารและแจ้งความผ่านช่องทางของตำรวจ" }
+  ];
+  var EMERG = [
+    ["หยุดโอนเงินและหยุดติดต่อกับมิจฉาชีพ", "อย่าโอนเพิ่ม อย่าตอบโต้ และอย่าติดตั้งแอปที่อีกฝ่ายส่งมา"],
+    ["ติดต่อธนาคารเพื่อแจ้งเหตุและขอระงับธุรกรรมโดยเร็ว", "โทรสายด่วนที่ระบุหลังบัตรหรือในแอปของธนาคารเรา และโทร AOC 1441 ได้ตลอด 24 ชั่วโมง ยิ่งเร็วยิ่งมีโอกาสตามเงินทัน"],
+    ["เปลี่ยนรหัสผ่านบัญชีที่อาจได้รับผลกระทบ", "เริ่มจากอีเมล แอปธนาคาร และโซเชียล แล้วเปิด 2FA"],
+    ["เก็บหลักฐาน เช่น สลิป แชต และ URL", "แคปภาพหน้าจอ เก็บชื่อบัญชี เลขบัญชี เวลา และลิงก์ อย่าลบแชต"],
+    ["ติดต่อช่องทางแจ้งเหตุหรือหน่วยงานที่เกี่ยวข้อง", "แจ้งความออนไลน์ผ่านระบบของตำรวจ หรือโทร 1441 เพื่อขอคำปรึกษาและดำเนินการต่อ"]
+  ];
+
+  /* ---------- illustrations (original vector art, free to reuse) ---------- */
+  function svg(inner) { return '<svg viewBox="0 0 240 180" role="img" aria-hidden="true" focusable="false">' + inner + '</svg>'; }
+  var ART = {
+    home: svg('<rect x="30" y="118" width="140" height="10" rx="5" fill="#2b5aa5"/><rect x="46" y="48" width="108" height="72" rx="9" fill="#16396b" stroke="#9cc6f5" stroke-width="3"/><rect x="55" y="57" width="90" height="54" rx="4" fill="#0d274d"/><rect x="62" y="66" width="40" height="5" rx="2.5" fill="#5b8fd6"/><rect x="62" y="78" width="64" height="5" rx="2.5" fill="#2b5aa5"/><rect x="62" y="90" width="52" height="5" rx="2.5" fill="#2b5aa5"/><path d="M178 34l40 15v32c0 25-17 42-40 50-23-8-40-25-40-50V49z" fill="#ffffff"/><path d="M178 47l27 10v23c0 18-12 30-27 36-15-6-27-18-27-36V57z" fill="#2b66b8"/><path d="M166 82l9 9 18-20" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="40" r="6" fill="#5b8fd6"/><circle cx="212" cy="150" r="5" fill="#9cc6f5"/><circle cx="24" cy="150" r="4" fill="#2b5aa5"/>'),
+    law: svg('<rect x="116" y="32" width="8" height="110" rx="4" fill="#9cc6f5"/><rect x="82" y="140" width="76" height="11" rx="5.5" fill="#9cc6f5"/><rect x="56" y="44" width="128" height="7" rx="3.5" fill="#fff"/><circle cx="120" cy="36" r="10" fill="#fff"/><path d="M66 51L44 98M66 51l22 47" stroke="#9cc6f5" stroke-width="3" stroke-linecap="round"/><path d="M174 51l-22 47M174 51l22 47" stroke="#9cc6f5" stroke-width="3" stroke-linecap="round"/><path d="M38 98a28 13 0 0 0 56 0z" fill="#2b66b8"/><path d="M146 98a28 13 0 0 0 56 0z" fill="#2b66b8"/><rect x="104" y="80" width="0" height="0"/><circle cx="26" cy="40" r="5" fill="#5b8fd6"/><circle cx="214" cy="146" r="6" fill="#2b5aa5"/>'),
+    ethics: svg('<circle cx="120" cy="84" r="38" fill="#ffffff"/><path d="M120 108s-23-13-23-29a12.5 12.5 0 0 1 23-6.500 12.500 12.500 0 0 1 23 6.500c0 16-23 29-23 29z" fill="#2b66b8"/><circle cx="48" cy="68" r="15" fill="#9cc6f5"/><path d="M22 122a26 26 0 0 1 52 0z" fill="#9cc6f5"/><circle cx="192" cy="68" r="15" fill="#5b8fd6"/><path d="M166 122a26 26 0 0 1 52 0z" fill="#5b8fd6"/><path d="M80 92h6M154 92h6M88 104h4M148 104h4" stroke="#9cc6f5" stroke-width="3" stroke-linecap="round"/><circle cx="120" cy="140" r="4" fill="#5b8fd6"/><circle cx="104" cy="146" r="3" fill="#9cc6f5"/><circle cx="136" cy="146" r="3" fill="#9cc6f5"/>'),
+    security: svg('<path d="M92 84V62a28 28 0 0 1 56 0v22" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round"/><rect x="74" y="82" width="92" height="70" rx="15" fill="#9cc6f5"/><circle cx="120" cy="108" r="10" fill="#16396b"/><rect x="115.500" y="112" width="9" height="20" rx="4.500" fill="#16396b"/><rect x="178" y="58" width="42" height="80" rx="9" fill="#16396b" stroke="#5b8fd6" stroke-width="3"/><path d="M199 80l12 22h-24z" fill="#fff"/><rect x="197.500" y="86" width="3" height="8" rx="1.500" fill="#16396b"/><circle cx="199" cy="98.500" r="1.800" fill="#16396b"/><rect x="18" y="100" width="46" height="24" rx="12" fill="#2b5aa5"/><circle cx="30" cy="112" r="3.500" fill="#fff"/><circle cx="41" cy="112" r="3.500" fill="#fff"/><circle cx="52" cy="112" r="3.500" fill="#fff"/>'),
+    case: svg('<rect x="54" y="76" width="112" height="70" rx="4" fill="#ffffff"/><path d="M60 76l10-30h80l10 30z" fill="#2b66b8"/><path d="M50 76a12 12 0 0 0 24 0a12 12 0 0 0 24 0a12 12 0 0 0 24 0a12 12 0 0 0 24 0a12 12 0 0 0 24 0z" fill="#9cc6f5"/><rect x="96" y="106" width="28" height="40" rx="3" fill="#16396b"/><rect x="64" y="96" width="24" height="22" rx="3" fill="#dbe7fa"/><rect x="132" y="96" width="24" height="22" rx="3" fill="#dbe7fa"/><circle cx="178" cy="118" r="23" fill="rgba(255,255,255,.14)" stroke="#9cc6f5" stroke-width="8"/><path d="M195 135l20 22" stroke="#9cc6f5" stroke-width="10" stroke-linecap="round"/><circle cx="26" cy="40" r="5" fill="#5b8fd6"/>'),
+    quiz: svg('<rect x="68" y="30" width="104" height="124" rx="13" fill="#ffffff"/><rect x="100" y="21" width="40" height="19" rx="9.500" fill="#2b66b8"/><rect x="82" y="58" width="17" height="17" rx="4" fill="#2b66b8"/><path d="M85 66l4 4 6-8" stroke="#fff" stroke-width="2.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="108" y="62" width="50" height="7" rx="3.500" fill="#9cc6f5"/><rect x="82" y="88" width="17" height="17" rx="4" fill="#2b66b8"/><path d="M85 96l4 4 6-8" stroke="#fff" stroke-width="2.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="108" y="92" width="38" height="7" rx="3.500" fill="#9cc6f5"/><rect x="82" y="118" width="17" height="17" rx="4" fill="#dbe7fa" stroke="#2b66b8" stroke-width="2"/><rect x="108" y="122" width="46" height="7" rx="3.500" fill="#9cc6f5"/><circle cx="196" cy="52" r="14" fill="#2b66b8"/><path d="M189 52l5 5 9-10" stroke="#fff" stroke-width="3.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
+    refs: svg('<rect x="52" y="106" width="136" height="28" rx="5" fill="#9cc6f5"/><rect x="62" y="78" width="118" height="28" rx="5" fill="#ffffff"/><rect x="46" y="50" width="122" height="28" rx="5" fill="#5b8fd6"/><rect x="60" y="60" width="40" height="5" rx="2.500" fill="#dbe7fa"/><rect x="76" y="88" width="46" height="5" rx="2.500" fill="#2b66b8"/><rect x="68" y="116" width="52" height="5" rx="2.500" fill="#2b66b8"/><circle cx="198" cy="62" r="16" fill="#ffffff"/><path d="M191 62l5 5 9-10" stroke="#2b66b8" stroke-width="3.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+  };
+
+  /* ---------- content: chapter quizzes (3 questions each) ---------- */
+  var CHAPQ = {
+    law: [
+      { q: "ข้อใดตรงกับความหมายของ \"ข้อมูลส่วนบุคคล\" ตาม PDPA มากที่สุด?", o: ["ข้อมูลทุกอย่างที่อยู่บนอินเทอร์เน็ต", "ข้อมูลเกี่ยวกับบุคคลที่ทำให้ระบุตัวบุคคลนั้นได้ ไม่ว่าทางตรงหรือทางอ้อม", "เฉพาะข้อมูลบัตรประชาชนเท่านั้น", "ข้อมูลความลับทางการค้าของบริษัท"], a: 1, e: "ข้อมูลส่วนบุคคลคือข้อมูลที่ทำให้ระบุตัวบุคคลได้ทางตรงหรือทางอ้อม เช่น ชื่อ เบอร์โทร ที่อยู่จัดส่ง" },
+      { q: "ลูกค้าแจ้งว่าร้านบันทึกที่อยู่จัดส่งผิดและขอให้แก้ไข ถือเป็นการใช้สิทธิใด?", o: ["สิทธิขอให้แก้ไขข้อมูลให้ถูกต้องและเป็นปัจจุบัน", "สิทธิขอส่วนลด", "สิทธิเลือกสีสินค้า", "สิทธิในการเป็นผู้ควบคุมข้อมูล"], a: 0, e: "เจ้าของข้อมูลมีสิทธิขอให้แก้ไขข้อมูลของตนให้ถูกต้อง สมบูรณ์ และเป็นปัจจุบัน" },
+      { q: "แชตสั่งซื้อและสลิปโอนเงิน ใช้เป็นหลักฐานได้หรือไม่?", o: ["ไม่ได้เลย เพราะไม่ใช่กระดาษ", "ได้ทุกกรณีโดยไม่ต้องดูวิธีเก็บรักษา", "กฎหมายไม่ปฏิเสธเพียงเพราะเป็นข้อมูลอิเล็กทรอนิกส์ แต่ความน่าเชื่อถือขึ้นกับวิธีสร้างและเก็บรักษา", "ใช้ได้เฉพาะเมื่อพิมพ์ออกมาแล้วเท่านั้น"], a: 2, e: "กฎหมายธุรกรรมทางอิเล็กทรอนิกส์ห้ามปฏิเสธผลทางกฎหมายเพียงเพราะเป็นข้อมูลอิเล็กทรอนิกส์ จึงควรเก็บหลักฐานให้ครบและอยู่ในสภาพเดิม" }
+    ],
+    ethics: [
+      { q: "ร้านนำเบอร์ลูกค้าไปส่งโปรโมชันโดยไม่แจ้ง ทางเลือกใดเหมาะสมกว่า?", o: ["แจ้งวัตถุประสงค์และขอความยินยอมก่อน", "ส่งไปเลย เพราะเบอร์อยู่ในระบบของร้านอยู่แล้ว", "ขายรายชื่อให้ร้านอื่นเพื่อเพิ่มรายได้", "ซ่อนเรื่องนี้ไม่ให้ลูกค้ารู้"], a: 0, e: "ข้อมูลที่เก็บเพื่อวัตถุประสงค์หนึ่ง ไม่ควรถูกนำไปใช้เรื่องใหม่โดยไม่แจ้งและไม่ให้ลูกค้าเลือก" },
+      { q: "วิธีใดซื่อสัตย์ที่สุดในการสร้างความน่าเชื่อถือด้วยรีวิว?", o: ["จ้างคนเขียนรีวิว 5 ดาวจำนวนมาก", "ลบรีวิวที่ติเตียนทั้งหมด", "ขอให้ลูกค้าจริงรีวิว และยอมรับคำติชมเพื่อนำไปปรับปรุง", "ใช้รีวิวของร้านคู่แข่งแล้วเปลี่ยนชื่อ"], a: 2, e: "รีวิวจากลูกค้าจริงทำให้ผู้ซื้อคนอื่นตัดสินใจได้ถูกต้อง รีวิวปลอมทำลายความไว้วางใจของตลาด" },
+      { q: "ร้านอยากใช้รูปสินค้าสวย ๆ ที่เจอในเพจร้านอื่น ควรทำอย่างไร?", o: ["ใช้ได้เลย เพราะอยู่บนอินเทอร์เน็ต", "ครอปโลโก้ออกแล้วใช้", "ขออนุญาต ซื้อสิทธิ์ หรือใช้ภาพที่ถ่ายเอง/มีสัญญาอนุญาตชัดเจน", "ใช้เฉพาะวันที่ไม่มีคนเห็น"], a: 2, e: "ภาพมีเจ้าของลิขสิทธิ์ ควรได้รับอนุญาตหรือใช้ตามเงื่อนไขที่ระบุไว้" }
+    ],
+    security: [
+      { q: "ข้อใดเป็นสัญญาณเตือนของ Phishing?", o: ["ข้อความเร่งให้รีบกดลิงก์ ขู่ว่าบัญชีจะถูกระงับ และขอ OTP", "เพื่อนทักทายตามปกติในแชตที่คุยกันอยู่", "แอปทางการแจ้งเลขพัสดุหลังเราสั่งของ", "ใบเสร็จที่ส่งมาหลังชำระเงินตามปกติ"], a: 0, e: "การเร่งรัด ขู่ และขอ OTP หรือรหัสผ่านทางข้อความ คือรูปแบบคลาสสิกของ Phishing" },
+      { q: "ผู้ขายเสนอราคาถูกกว่าตลาดมาก ให้โอนเข้าบัญชีส่วนตัวด่วนก่อนของหมด ควรทำอย่างไร?", o: ["รีบโอนก่อนของหมด", "หยุดและตรวจสอบร้านจากหลายแหล่ง เลือกช่องทางที่มีระบบพักเงิน", "ส่งสำเนาบัตรประชาชนให้ผู้ขายเพื่อแสดงความจริงใจ", "โอนครึ่งเดียวก่อนแล้วดูว่าส่งของไหม"], a: 1, e: "ราคาถูกผิดปกติ การเร่งรัด และบัญชีส่วนตัว เป็นสัญญาณของการหลอกขายสินค้าออนไลน์" },
+      { q: "ถ้าถูกหลอกโอนเงิน สายด่วนใดที่บทเรียนนี้แนะนำและเปิดตลอด 24 ชั่วโมง?", o: ["เบอร์ที่มิจฉาชีพให้มา", "รอวันทำการแล้วค่อยโทร", "แชตกับบัญชีโซเชียลที่อ้างว่าเป็นเจ้าหน้าที่", "สายด่วน AOC 1441"], a: 3, e: "AOC 1441 รับเรื่องตลอด 24 ชั่วโมง และให้บริการทางสายด่วนเท่านั้น ไม่ติดต่อผ่านโซเชียล" }
+    ],
+    case: [
+      { q: "ในกรณีศึกษา เมื่อร้านรู้ว่าข้อมูลรั่ว ควรแจ้งลูกค้าเมื่อใด?", o: ["รอจนมีลูกค้าเสียหายหลายคนก่อน", "โดยเร็วที่สุดเมื่อทราบเหตุ เพื่อให้ลูกค้าระวังข้อความหลอกลวง", "ไม่ต้องแจ้งถ้าไม่มีใครถาม", "แจ้งหลังจากเปลี่ยนชื่อร้านแล้ว"], a: 1, e: "การแจ้งเร็วช่วยให้ลูกค้าป้องกันตัวได้ทัน และเป็นไปตามหลักการแจ้งเหตุของ PDPA" },
+      { q: "ข้อใดช่วยป้องกันเหตุซ้ำได้ดีที่สุด?", o: ["อบรมพนักงาน เปิด 2FA และจำกัดสิทธิเข้าถึงข้อมูลตามหน้าที่", "ให้พนักงานคนเดียวรู้รหัสผ่านทั้งหมด", "เก็บข้อมูลลูกค้าให้มากที่สุดไว้ก่อน", "ปิดร้านถาวร"], a: 0, e: "การรวมมาตรการด้านคน กระบวนการ และเทคโนโลยีช่วยลดความเสี่ยงได้ครบทุกด้าน" },
+      { q: "ตาม PDPA ใครมีหน้าที่หลักดูแลความมั่นคงปลอดภัยของข้อมูลลูกค้าในร้านนี้?", o: ["มิจฉาชีพ", "ลูกค้าแต่ละคน", "เจ้าของร้านในฐานะผู้ควบคุมข้อมูลส่วนบุคคล", "ผู้ให้บริการอินเทอร์เน็ตเท่านั้น"], a: 2, e: "ผู้ควบคุมข้อมูลต้องจัดมาตรการรักษาความมั่นคงปลอดภัยที่เหมาะสม ส่วนมิจฉาชีพรับผิดตามกฎหมายของการกระทำตน" }
+    ]
+  };
+
+  /* ---------- gating and chapter quiz ---------- */
+  var LESSONS = ["law", "ethics", "security", "case"];
+  function gated(c) { return LESSONS.indexOf(c) >= 0 && !S.done.pre; }
+  var OPEN_COUNT = { law: 4, ethics: 2, security: 4, case: 3 };
+  function applyPartial(c) {
+    var root = view.querySelector(".vin");
+    if (!root) return;
+    var first = null;
+    Array.prototype.slice.call(root.children).forEach(function (el, i) {
+      if (i >= OPEN_COUNT[c] && !el.classList.contains("pager")) { el.classList.add("is-locked"); if (!first) first = el; }
+    });
+    if (!first) return;
+    var g = document.createElement("section");
+    g.className = "card gate";
+    g.innerHTML = '<span class="ico">' + ic("lock") + '</span><div><h2>อ่านต่อได้หลังทำแบบทดสอบก่อนเรียน</h2><p>ส่วนต้นของบทนี้เปิดให้อ่านได้เลย ส่วนที่เหลือรวมถึงแบบทดสอบท้ายบทจะเปิดเมื่อส่ง Pre-test 10 ข้อ 1 ครั้ง ไม่มีเฉลยระหว่างทำ และทำเสร็จแล้วเนื้อหาทุกบทจะเปิดทันที</p><div class="cta" style="margin-top:16px"><button class="btn" type="button" data-act="pretest">ทำแบบทดสอบก่อนเรียนเพื่อปลดล็อก ' + ic("right") + '</button></div></div>';
+    root.insertBefore(g, first);
+  }
+  function chapQuiz(step) {
+    var Q = CHAPQ[step], r = S.chap[step], st = ui.cq[step] || (ui.cq[step] = { ans: [null, null, null], retry: false });
+    var h = '<section class="card" id="cq"><span class="eyebrow">CHAPTER CHECK</span><h2 style="margin-top:4px">แบบทดสอบท้ายบท (3 ข้อ)</h2>';
+    if (!r || st.retry) {
+      h += '<p>ตอบให้ครบทั้ง 3 ข้อก่อน จึงจะกด "บทต่อไป" ได้ ยังไม่เฉลยจนกว่าจะส่งคำตอบ</p><div class="review" style="margin-top:14px">';
+      Q.forEach(function (q, i) {
+        h += '<div class="rv"><b>' + (i + 1) + '. ' + q.q + '</b><div class="opts" role="radiogroup">';
+        q.o.forEach(function (o, j) { h += '<button class="opt" type="button" role="radio" aria-checked="' + (st.ans[i] === j) + '" data-act="cqpick" data-s="' + step + '" data-i="' + i + '" data-j="' + j + '"><span class="l">' + "กขคง".charAt(j) + '</span><span>' + o + '</span></button>'; });
+        h += '</div></div>';
+      });
+      var n = st.ans.filter(function (x) { return x !== null; }).length;
+      h += '</div><div class="qnav" style="margin-top:16px"><span style="color:var(--muted);font-size:14.5px">ตอบแล้ว ' + n + ' / 3 ข้อ</span><button class="btn" type="button" data-act="cqsubmit" data-s="' + step + '"' + (n < 3 ? " disabled" : "") + '>ส่งคำตอบ ' + ic("check") + '</button></div>';
+    } else {
+      h += '<div class="kpis"><span class="kpi g">ถูก ' + r.score + ' ข้อ</span><span class="kpi b">ผิด ' + (3 - r.score) + ' ข้อ</span></div><div class="review" style="margin-top:14px">';
+      Q.forEach(function (q, i) {
+        var mine = r.answers[i], ok = mine === q.a;
+        h += '<div class="rv ' + (ok ? "ok" : "no") + '"><b>' + (i + 1) + '. ' + q.q + '</b><div class="opts">';
+        q.o.forEach(function (o, j) { var c = j === q.a ? "ok" : (j === mine ? "no" : ""); h += '<div class="opt ' + c + '" style="cursor:default"><span class="l">' + "กขคง".charAt(j) + '</span><span>' + o + (j === q.a ? ' <b>(คำตอบที่ถูก)</b>' : '') + (j === mine && !ok ? ' <b>(คำตอบของคุณ)</b>' : '') + '</span></div>'; });
+        h += '</div><div class="expl"><b>' + (ok ? "ตอบถูก · " : "ตอบผิด · ") + '</b>' + q.e + '</div></div>';
+      });
+      h += '</div><div style="margin-top:14px"><button class="btn alt" type="button" data-act="cqretry" data-s="' + step + '">ทำแบบทดสอบท้ายบทใหม่</button></div>';
+    }
+    return h + '</section>';
+  }
+
+  /* ---------- render helpers ---------- */
+  var view = document.getElementById("view");
+  function head(pg, sub) {
+    var m = PAGES.filter(function (p) { return p.id === pg; })[0];
+    return '<div class="banner"><div class="sec-title"><span class="eyebrow">' + m.en + '</span><h1>' + m.n + '</h1>' + (sub ? '<p>' + sub + '</p>' : '') + '</div><div class="art">' + (ART[pg] || ART.security) + '</div></div>';
+  }
+  function pager(id) {
+    var i = PAGES.findIndex(function (p) { return p.id === id; });
+    var prev = PAGES[i - 1], next = PAGES[i + 1], cur = PAGES[i];
+    var h = '<div class="pager">';
+    h += prev ? '<a class="btn alt" href="#' + prev.id + '">' + ic("left") + ' ' + prev.n + '</a>' : '<span></span>';
+    h += '<a class="btn alt" href="#home">' + ic("home") + ' กลับหน้าหลัก</a>';
+    if (next) {
+      if (cur.step) {
+        var lab = next.id === "quiz" ? "ไปทำแบบทดสอบหลังเรียน" : "บทต่อไป";
+        h += S.chap[cur.step] ? '<a class="btn" href="#' + next.id + '">' + lab + ' ' + ic("right") + '</a>' : '<button class="btn" type="button" disabled title="ทำแบบทดสอบท้ายบทก่อน">' + lab + ' ' + ic("right") + '</button>';
+      } else {
+        h += '<a class="btn" href="#' + next.id + '">ถัดไป: ' + next.n + ' ' + ic("right") + '</a>';
+      }
+    }
+    return h + '</div>';
+  }
+  function status(step) { return S.done[step] ? '<span class="st ok">' + ic("check") + ' เรียนแล้ว</span>' : '<span class="st">ยังไม่ได้เรียน</span>'; }
+
+  /* ---------- pages ---------- */
+  var HERO_SVG = `<svg viewBox="0 0 1200 470" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="hSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c2146"/><stop offset=".5" stop-color="#34568f"/><stop offset=".78" stop-color="#c58f82"/><stop offset="1" stop-color="#e4b182"/></linearGradient>
+<linearGradient id="hCeil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1830"/><stop offset="1" stop-color="#1c2c4b"/></linearGradient>
+<linearGradient id="hFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3a5a"/><stop offset="1" stop-color="#0b1429"/></linearGradient>
+<pattern id="hW1" width="14" height="18" patternUnits="userSpaceOnUse"><rect x="3" y="4" width="5" height="8" fill="#f6d98f" opacity=".75"/></pattern>
+<pattern id="hW2" width="22" height="26" patternUnits="userSpaceOnUse"><rect x="4" y="5" width="6" height="10" fill="#fff1c4" opacity=".65"/><rect x="14" y="14" width="4" height="7" fill="#f6d98f" opacity=".5"/></pattern>
+</defs>
+<rect width="1200" height="470" fill="url(#hSky)"/>
+<g fill="#2a426e" opacity=".9"><rect x="520" y="250" width="60" height="220"/><rect x="590" y="228" width="46" height="242"/><rect x="646" y="272" width="70" height="198"/><rect x="726" y="214" width="52" height="256"/><rect x="400" y="280" width="70" height="190"/><rect x="300" y="300" width="80" height="170"/></g>
+<g>
+<rect x="800" y="126" width="86" height="344" fill="#13264a"/><rect x="800" y="126" width="86" height="344" fill="url(#hW1)"/>
+<rect x="900" y="176" width="70" height="294" fill="#16294d"/><rect x="900" y="176" width="70" height="294" fill="url(#hW2)"/>
+<rect x="984" y="92" width="64" height="378" fill="#0f2043"/><rect x="984" y="92" width="64" height="378" fill="url(#hW1)"/>
+<path d="M1016 92V56" stroke="#13264a" stroke-width="4"/>
+<rect x="1062" y="214" width="138" height="256" fill="#14274b"/><rect x="1062" y="214" width="138" height="256" fill="url(#hW2)"/>
+<rect x="440" y="196" width="76" height="274" fill="#15294e"/><rect x="440" y="196" width="76" height="274" fill="url(#hW1)"/>
+</g>
+<rect y="340" width="1200" height="130" fill="#e4b182" opacity=".16"/>
+<rect width="1200" height="66" fill="url(#hCeil)"/>
+<g fill="#ffe9b0"><rect x="150" y="30" width="190" height="4" rx="2" opacity=".9"/><rect x="505" y="30" width="190" height="4" rx="2" opacity=".9"/><rect x="860" y="30" width="190" height="4" rx="2" opacity=".9"/></g>
+<rect y="66" width="1200" height="6" fill="#0a1328"/>
+<g fill="#0a1328"><rect x="0" y="66" width="14" height="330"/><rect x="236" y="66" width="10" height="330"/><rect x="476" y="66" width="10" height="330"/><rect x="716" y="66" width="10" height="330"/><rect x="956" y="66" width="10" height="330"/><rect x="1186" y="66" width="14" height="330"/></g>
+<rect y="396" width="1200" height="74" fill="url(#hFloor)"/>
+<rect y="393" width="1200" height="4" fill="#0a1328"/>
+<ellipse cx="880" cy="436" rx="320" ry="12" fill="#f6d98f" opacity=".12"/>
+<g fill="#0a1328"><rect x="60" y="350" width="200" height="10" rx="2"/><rect x="78" y="360" width="8" height="34"/><rect x="234" y="360" width="8" height="34"/><rect x="104" y="318" width="40" height="30" rx="2"/><rect x="150" y="330" width="4" height="20"/><path d="M168 350v-30l20 8v22z"/></g>
+<g fill="#0b2227"><ellipse cx="1150" cy="330" rx="16" ry="48"/><ellipse cx="1172" cy="344" rx="12" ry="38"/><ellipse cx="1128" cy="350" rx="11" ry="32"/><rect x="1146" y="372" width="8" height="24"/></g>
+</svg>`;
+  function pHome() {
+    var p = pct();
+    var cats = [
+      ["law", "กฎหมายดิจิทัล", "PDPA, พ.ร.บ.คอมพิวเตอร์ และกฎหมายธุรกรรมอิเล็กทรอนิกส์ พร้อมตัวอย่างร้านค้าออนไลน์", "law"],
+      ["ethics", "จริยธรรมดิจิทัล", "6 เรื่องที่คนขายของออนไลน์ควรยึดถือ และสถานการณ์เปรียบเทียบสองทางเลือก", "ethics"],
+      ["security", "ความปลอดภัยดิจิทัล", "ภัยออนไลน์ 5 ประเภท พร้อมคู่มือฉุกเฉินเมื่อถูกหลอก", "security"],
+      ["case", "กรณีศึกษา", "ร้านค้าออนไลน์กับข้อมูลลูกค้าที่รั่วไหล วิเคราะห์ครบ 3 มิติ", "case"],
+      ["quiz", "แบบทดสอบ", "ก่อนเรียนและหลังเรียน ตรวจคำตอบ เฉลย และเปรียบเทียบพัฒนาการ", null],
+      ["refs", "แหล่งอ้างอิง", "แหล่งข้อมูลทางการและเครดิตผู้จัดทำ", null]
+    ];
+    var h = '<section class="hero-band"><div class="hero-bg">' + HERO_SVG + '</div><div class="hero-shade"></div><div class="wrap hero-in"><div class="hero-box"><span class="eyebrow">DBT467 · Digital Learning Platform</span><h1>ห้องเรียนรู้ดิจิทัลอย่างปลอดภัย</h1><p>การซื้อขายออนไลน์อย่างปลอดภัยและการคุ้มครองข้อมูลส่วนบุคคล</p></div>';
+    h += '<div class="cta"><button class="btn big" type="button" data-act="startlearn">เริ่มเรียน ' + ic("right") + '</button><button class="btn gold big" type="button" data-act="pretest">' + (S.done.pre ? "ทำแบบทดสอบก่อนเรียนอีกครั้ง" : "ทำแบบทดสอบก่อนเรียน") + '</button></div>';
+    if (!S.done.pre) h += '<p class="hero-note">เปิดอ่านบางส่วนของทุกบทได้เลย ทำแบบทดสอบก่อนเรียน (10 ข้อ) 1 ครั้งเพื่อปลดล็อกเนื้อหาที่เหลือ</p>';
+    h += '</div></section><div class="wrap vin">';
+    h += '<section class="card welcome"><span class="eyebrow">WELCOME</span><h2>ยินดีต้อนรับ</h2><p>ยินดีต้อนรับสู่ STORLAW! โลกออนไลน์มีทั้งโอกาสและความเสี่ยง มาเรียนรู้วิธีใช้เทคโนโลยีให้ฉลาด ปลอดภัย และไม่ละเมิดสิทธิของใครกันเถอะ</p></section>';
+    h += '<div class="grid two"><div class="card"><h2>เว็บนี้เรียนเกี่ยวกับอะไร</h2><p>หัวข้อหลักคือ <b>การซื้อขายออนไลน์อย่างปลอดภัยและการคุ้มครองข้อมูลส่วนบุคคล</b> เรียนผ่าน 3 มุมมอง ได้แก่ กฎหมาย จริยธรรม และความปลอดภัย แล้วนำมาใช้วิเคราะห์สถานการณ์จริงในกรณีศึกษา</p></div>';
+    h += '<div class="card"><h2>ความคืบหน้าของคุณ</h2><div class="meter-row"><span>เรียนแล้ว ' + STEPS.filter(function (s) { return S.done[s]; }).length + ' จาก ' + STEPS.length + ' ขั้น</span><b>' + p + '%</b></div><div class="meter" style="margin-top:10px"><i style="width:' + p + '%"></i></div>';
+    h += '<div class="chips" style="margin-top:14px">' + [["pre", "ก่อนเรียน"], ["law", "กฎหมาย"], ["ethics", "จริยธรรม"], ["security", "ความปลอดภัย"], ["case", "กรณีศึกษา"], ["post", "หลังเรียน"]].map(function (x) { return '<span class="chip ' + (S.done[x[0]] ? "c" : "") + '">' + (S.done[x[0]] ? "✓ " : "") + x[1] + '</span>'; }).join("") + '</div></div></div>';
+    h += '<section><div class="sec-center"><span class="eyebrow">COURSE MAP</span><h2>หัวข้อบทเรียนทั้ง 6 หมวด</h2></div><div class="areas">';
+    cats.forEach(function (c) {
+      h += '<a class="topic" href="#' + c[0] + '"><span class="ico">' + ic(PAGES.filter(function (x) { return x.id === c[0]; })[0].ic) + '</span><h3>' + c[1] + '</h3><p>' + c[2] + '</p>' + (c[3] ? status(c[3]) : '<span class="st">เปิดดู ' + ic("right") + '</span>') + '</a>';
+    });
+    h += '</div></section>';
+    h += '<section class="card" data-allstats></section>';
+    h += '<div class="grid two"><div class="card"><h2>จุดประสงค์การเรียนรู้</h2><ul class="clean"><li>เข้าใจกฎหมายที่เกี่ยวข้องกับการซื้อขายออนไลน์</li><li>เข้าใจจริยธรรมในการใช้เทคโนโลยีดิจิทัล</li><li>รู้จักความเสี่ยงและวิธีป้องกันภัยทางดิจิทัล</li><li>วิเคราะห์สถานการณ์จริงและตัดสินใจได้อย่างเหมาะสม</li><li>นำความรู้ไปใช้ในชีวิตประจำวันได้</li></ul></div>';
+    h += '<div class="card"><h2>เหมาะกับใคร</h2><p>เหมาะกับผู้ประกอบธุรกิจ และผู้ซื้อที่ต้องการความเป็นธรรมมากที่สุด</p><div class="chips" style="margin-top:14px"><span class="chip p">ผู้ประกอบธุรกิจ</span><span class="chip p">ผู้ซื้อที่ต้องการความเป็นธรรม</span></div><p style="margin-top:14px">ใช้ภาษาเป็นกันเอง อ่านง่าย เหมือนเพื่อนอธิบายให้ฟัง แต่อ้างอิงแหล่งข้อมูลทางการเพื่อความถูกต้อง</p></div></div>';
+    h += '</div>';
+    return h;
+  }
+
+  var DECKS = [
+    { law: 0, name: "ชุดที่ 1: PDPA Masterclass", pre: "a", t: [
+      "เจาะลึก พ.ร.บ. PDPA: สถานะปัจจุบัน ขอบเขต และเป้าหมาย",
+      "บทบาทผู้เล่นหลัก: เจ้าของข้อมูล ผู้ควบคุม ผู้ประมวลผล และ DPO",
+      "ฐานกฎหมาย (Lawful Basis) และ Privacy Notice",
+      "7 สิทธิพื้นฐานของเจ้าของข้อมูล",
+      "แนวทางจัดการสิทธิขอเข้าถึงข้อมูล (Right of Access)",
+      "มาตรฐานความมั่นคงปลอดภัยและการกำกับดูแล",
+      "การส่งหรือโอนข้อมูลข้ามพรมแดน",
+      "4 กลไกทางกฎหมายในการโอนข้อมูลข้ามพรมแดน",
+      "กลไก Appropriate Safeguards: ข้อสัญญามาตรฐาน",
+      "โครงสร้างบทลงโทษทางกฎหมาย",
+      "สรุปเชิงปฏิบัติ: The PDPA Compliance Blueprint"] },
+    { law: 0, name: "ชุดที่ 2: สรุปสาระสำคัญและแนวทางปฏิบัติ", pre: "b", t: [
+      "สรุปสาระสำคัญและแนวทางปฏิบัติสู่ความโปร่งใสตาม PDPA",
+      "ภาพรวมกฎหมาย PDPA ในหน้าเดียว",
+      "3 เสาหลักของการคุ้มครองข้อมูล และขอบเขตข้ามพรมแดน",
+      "การจัดประเภทข้อมูล: ข้อมูลทั่วไป กับข้อมูลอ่อนไหว",
+      "ระบบนิเวศของกฎหมาย PDPA และผู้เล่นหลัก",
+      "ผู้ควบคุมข้อมูล (Controller) เทียบกับผู้ประมวลผลข้อมูล (Processor)",
+      "6 ฐานทางกฎหมายในการประมวลผลข้อมูลส่วนบุคคล",
+      "กายวิภาคของการขอความยินยอมที่ถูกต้อง",
+      "7 สิทธิพื้นฐานในการควบคุมข้อมูลของเจ้าของข้อมูล",
+      "ข้อกำหนดการโอนข้อมูลไปต่างประเทศ",
+      "มาตรการรับมือวิกฤตเหตุข้อมูลรั่วไหล (Data Breach Protocol)",
+      "บทลงโทษเมื่อฝ่าฝืน: ระดับองค์กรและระดับบุคคล",
+      "Roadmap สู่ความโปร่งใสทางธุรกิจ ระยะที่ 1",
+      "Roadmap สู่ความโปร่งใสทางธุรกิจ ระยะที่ 2",
+      "บทสรุป: PDPA ในฐานะรากฐานและสินทรัพย์ของธุรกิจดิจิทัล"] },
+    { law: 1, name: "คู่มือปฏิบัติการ พ.ร.บ.คอมพิวเตอร์ สำหรับองค์กรธุรกิจ", pre: "c", t: [
+      "คู่มือปฏิบัติการ พ.ร.บ.คอมพิวเตอร์ สำหรับองค์กรธุรกิจ",
+      "เส้นแบ่งที่ชัดเจนระหว่าง พ.ร.บ.คอมพิวเตอร์ และ PDPA",
+      "โครงสร้าง 3 แกนหลักของ พ.ร.บ.คอมพิวเตอร์",
+      "การเข้าถึงระบบและข้อมูลโดยมิชอบ (Unauthorized Access)",
+      "การดัดแปลง ทำลาย และรบกวนระบบ (Modification & Disruption)",
+      "ขอบเขตของสแปมและการก่อความรำคาญ (The Spamming Offense)",
+      "องค์กรของคุณคือ ผู้ให้บริการ (Service Provider) หรือไม่?",
+      "กฎทองของการเก็บรักษาข้อมูลจราจร (The 90-Day Log Rule)",
+      "สรุปโครงสร้างความเสี่ยงและบทลงโทษทางอาญา",
+      "Safe Harbor: เกราะป้องกันสำหรับผู้ดูแลระบบและแอดมินเพจ",
+      "3 เช็คลิสต์สำคัญเพื่อความมั่นคงปลอดภัยขององค์กร"] }
+  ];
+  function slideSrc(d, i) { var D = DECKS[d]; return "slides/" + D.pre + (i < 9 ? "0" : "") + (i + 1) + ".jpg"; }
+  function deckIdx(law) { var r = []; DECKS.forEach(function (x, i) { if (x.law === law) r.push(i); }); return r; }
+  function slidesCard() {
+    var ids = deckIdx(ui.lawTab), nm = LAW[ui.lawTab].tab;
+    if (ids.indexOf(ui.sl.d) < 0) { ui.sl.d = ids[0]; ui.sl.i = 0; }
+    var h = '<section class="card slides" id="slides"><span class="eyebrow">SLIDES</span><h2 style="margin-top:4px">สไลด์สรุป ' + nm + ' แบบเห็นภาพ</h2>';
+    h += '<p>สไลด์ประกอบการเรียนที่สรุปเรื่อง ' + nm + ' เป็นภาพ ' + ids.length + ' ชุด (ทำด้วย Gemini Notebook) กดลูกศรหรือเลือกหน้าด้านล่างเพื่อดูทีละหน้า และกดที่รูปเพื่อขยายเต็มจอได้</p>';
+    if (ids.length > 1) h += '<div class="tabs" role="tablist">' + ids.map(function (i) { var x = DECKS[i]; return '<button class="tab" role="tab" type="button" aria-selected="' + (i === ui.sl.d) + '" data-act="deck" data-i="' + i + '">' + x.name + '</button>'; }).join("") + '</div>';
+    h += '<div class="sl-stage" style="margin-top:14px"><button class="sl-arrow" type="button" data-act="slprev" aria-label="หน้าก่อนหน้า">‹</button><button class="sl-view" type="button" data-act="slzoom" aria-label="ขยายสไลด์"><img id="slimg" alt="" decoding="async"></button><button class="sl-arrow" type="button" data-act="slnext" aria-label="หน้าถัดไป">›</button></div>';
+    h += '<div class="sl-cap"><b id="slcap"></b><span id="slnum"></span></div><div class="sl-thumbs" id="slthumbs"></div>';
+    h += '<p class="sl-note">หมายเหตุ: สไลด์เป็นสื่อสรุปประกอบการเรียน ตัวเลขและบทลงโทษควรตรวจสอบกับเอกสารทางการ (PDPA: สคส. pdpc.or.th, พ.ร.บ.คอมพิวเตอร์: ราชกิจจานุเบกษา) ก่อนนำไปใช้อ้างอิงจริง</p></section>';
+    return h;
+  }
+  function slidesPaint() {
+    var img = document.getElementById("slimg"); if (!img) return;
+    var D = DECKS[ui.sl.d], i = ui.sl.i;
+    img.src = slideSrc(ui.sl.d, i); img.alt = "สไลด์ที่ " + (i + 1) + ": " + D.t[i];
+    document.getElementById("slcap").textContent = D.t[i];
+    document.getElementById("slnum").textContent = (i + 1) + " / " + D.t.length;
+    var th = document.getElementById("slthumbs");
+    th.innerHTML = D.t.map(function (t, k) { return '<button type="button" class="sl-dot" data-act="slgo" data-i="' + k + '" aria-label="สไลด์ที่ ' + (k + 1) + '" aria-current="' + (k === i) + '">' + (k + 1) + '</button>'; }).join("");
+    [1, -1].forEach(function (n) { var k = (i + n + D.t.length) % D.t.length; new Image().src = slideSrc(ui.sl.d, k); });
+    var big = document.getElementById("slbig"); if (big) { big.querySelector("img").src = img.src; big.querySelector("img").alt = img.alt; big.querySelector("span").textContent = D.t[i] + "  (" + (i + 1) + "/" + D.t.length + ")"; }
+  }
+  function slideMove(n) { var L = DECKS[ui.sl.d].t.length; ui.sl.i = (ui.sl.i + n + L) % L; slidesPaint(); }
+  function slideZoom(open) {
+    var big = document.getElementById("slbig");
+    if (!open) { if (big) big.remove(); return; }
+    if (big) return;
+    big = document.createElement("div"); big.id = "slbig"; big.className = "sl-big"; big.setAttribute("data-act", "slclose"); big.setAttribute("role", "dialog"); big.setAttribute("aria-label", "สไลด์ขยาย");
+    big.innerHTML = '<button type="button" class="sl-x" data-act="slclose" aria-label="ปิด">×</button><button class="sl-arrow" type="button" data-act="slprev" aria-label="หน้าก่อนหน้า">‹</button><figure><img alt=""><figcaption><span></span></figcaption></figure><button class="sl-arrow" type="button" data-act="slnext" aria-label="หน้าถัดไป">›</button>';
+    document.body.appendChild(big); slidesPaint();
+  }
+
+  var SRC = {
+    pdpc: ["สำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล (PDPC)", "เว็บไซต์หลักและข้อมูลเกี่ยวกับ พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562", "https://www.pdpc.or.th"],
+    pdpcGuide: ["คู่มือ PDPA สำหรับประชาชน (ฉบับ 23 มิถุนายน 2565)", "จัดทำโดย สำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล เผยแพร่ผ่านศูนย์ข้อมูลข่าวสาร สำนักงานคณะกรรมการข้อมูลข่าวสารของราชการ", "https://infocenter.oic.go.th/FILEWEB/CABINFOCENTER8/DRAWER055/GENERAL/DATA0001/00001814.PDF"],
+    etda: ["สำนักงานพัฒนาธุรกรรมทางอิเล็กทรอนิกส์ (ETDA)", "Digital Law: พ.ร.บ.ว่าด้วยธุรกรรมทางอิเล็กทรอนิกส์ และฉบับแก้ไขเพิ่มเติม", "https://etda.or.th/getattachment/2afaac6e-d825-48d4-9207-66ef3db6002c/Digital-Law.aspx"],
+    rkb: ["ราชกิจจานุเบกษา", "ตัวบทกฎหมายฉบับทางการ รวมถึง พ.ร.บ.ว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์ (ฉบับที่ 2) พ.ศ. 2560", "https://ratchakitcha.soc.go.th"],
+    aoc: ["กระทรวงดิจิทัลเพื่อเศรษฐกิจและสังคม (ดีอี)", "ศูนย์ AOC 1441 ศูนย์ปฏิบัติการแก้ไขปัญหาอาชญากรรมออนไลน์", "https://www.mdes.go.th/AOC1441/En"],
+    police: ["สำนักงานตำรวจแห่งชาติ", "Thai Police Online ระบบแจ้งความออนไลน์", "https://www.thaipoliceonline.go.th"],
+    cert: ["ThaiCERT (ภายใต้สำนักงานคณะกรรมการการรักษาความมั่นคงปลอดภัยไซเบอร์แห่งชาติ)", "ข้อมูลภัยคุกคามไซเบอร์ และเครื่องมือ Cyber Scammer Shield สำหรับตรวจ SMS และลิงก์ที่น่าสงสัย", "https://www.thaicert.or.th", "26 พฤศจิกายน 2569"]
+  };
+  var LESSON_SRC = { law: ["pdpc", "pdpcGuide", "etda", "rkb"], ethics: ["pdpc", "pdpcGuide", "etda"], security: ["aoc", "police", "cert", "rkb"], case: ["pdpc", "pdpcGuide", "rkb", "police"] };
+  function lessonSrc(step) {
+    var h = '<section class="card lsrc"><span class="eyebrow">REFERENCES</span><h3 style="margin-top:4px">แหล่งอ้างอิงประจำบท</h3><p style="color:var(--muted);font-size:14.5px;margin:0">แหล่งข้อมูลทางการที่ใช้ประกอบบทเรียนนี้ (ระบุวันที่เข้าถึงข้อมูลไว้ในแต่ละรายการ)</p><ol class="eta-src">';
+    LESSON_SRC[step].forEach(function (k) {
+      var r = SRC[k];
+      h += '<li><b>' + r[0] + '</b><br><span>' + r[1] + '</span><br><a href="' + r[2] + '" target="_blank" rel="noopener">' + r[2] + ' ' + ic("ext") + '</a><br><span style="font-size:13.5px;color:var(--muted)">วันที่เข้าถึงข้อมูล: ' + (r[3] || TODAY) + '</span></li>';
+    });
+    return h + '</ol></section>';
+  }
+
+  function etaBox(t, sub, body, tag) {
+    return '<div class="eta-box">' + (tag ? '<span class="eta-tag">' + tag + '</span>' : '') + '<h4>' + t + '</h4>' + (sub ? '<div class="eta-sub">' + sub + '</div>' : '') + '<p>' + body + '</p></div>';
+  }
+  function etaList(items, mark) { return '<ul class="clean">' + items.map(function (x) { return '<li>' + (mark ? '<b>' + mark + '</b> ' : '') + x + '</li>'; }).join("") + '</ul>'; }
+  function etaCard() {
+    var h = '<div class="eta">';
+    h += '<section class="card eta-hero"><div><span class="eyebrow">สรุปสาระสำคัญจากสไลด์</span><h2 style="margin-top:4px">กรอบกฎหมายลายมือชื่อดิจิทัล สัญญาออนไลน์ และการกำกับดูแลธุรกรรมอิเล็กทรอนิกส์</h2><p>สรุปจากชุดสไลด์ประกอบการเรียนเรื่อง พ.ร.บ. ว่าด้วยธุรกรรมทางอิเล็กทรอนิกส์ พ.ศ. 2544 แบ่งเป็น 3 เสาหลัก 3 หลักการ และหัวข้อสำคัญที่ผู้ขายและผู้ซื้อออนไลน์ควรรู้</p></div><img src="slides/eta1.jpg" alt="ภาพประกอบเอกสารและสัญญาดิจิทัล" loading="lazy"></section>';
+    h += '<section class="card"><span class="eyebrow">3 เสาหลัก</span><h3 style="margin-top:4px">ภาพรวมสาระสำคัญของกฎหมายธุรกรรมฯ</h3><div class="eta-grid">';
+    h += etaBox("การรับรองสถานะดิจิทัล", "Functional Equivalence", "ข้อมูล ลายมือชื่อ และเอกสารอิเล็กทรอนิกส์มีผลผูกพันตามกฎหมายเท่าเทียมกับเอกสารกระดาษ (มาตรา 7–10)", "PILLAR 01");
+    h += etaBox("สัญญาและระบบอัตโนมัติ", "Automated Commerce", "รองรับการทำสัญญาออนไลน์ ระบบคำสั่งซื้ออัตโนมัติ และกำหนดเกณฑ์เวลาส่ง-รับข้อมูลที่ชัดเจน (มาตรา 13–24)", "PILLAR 02");
+    h += etaBox("การกำกับดูแลและบทลงโทษ", "Oversight & Enforcement", "กำกับดูแลธุรกิจบริการโดย คธอ. และ ETDA พร้อมบทลงโทษทางปกครองและอาญาเมื่อฝ่าฝืน (มาตรา 32–45)", "PILLAR 03");
+    h += '</div></section>';
+    h += '<section class="card"><span class="eyebrow">3 หลักการสากล</span><h3 style="margin-top:4px">หลักการพื้นฐานทางกฎหมาย 3 ประการ</h3><div class="eta-grid">';
+    h += etaBox("ความเท่าเทียมกันทางฟังก์ชัน", "Functional Equivalence", "กำหนดให้ข้อมูลอิเล็กทรอนิกส์ทำหน้าที่แทนเอกสารกระดาษ ลายมือชื่อ หรือเอกสารต้นฉบับได้อย่างสมบูรณ์ หากสอดคล้องตามเงื่อนไขความน่าเชื่อถือที่กฎหมายกำหนด", "PRINCIPLE 01");
+    h += etaBox("ความเป็นกลางทางเทคโนโลยี", "Technological Neutrality", "เปิดกว้างรองรับนวัตกรรมดิจิทัลทุกรูปแบบ ไม่เจาะจงเฉพาะเทคโนโลยียี่ห้อใดยี่ห้อหนึ่ง เพื่อให้กฎหมายทันสมัยและยืดหยุ่นต่ออนาคต", "PRINCIPLE 02");
+    h += etaBox("เสรีภาพในการแสดงเจตนา", "Party Autonomy", "คู่สัญญามีเสรีภาพในการตกลงเลือกรอบการใช้เทคโนโลยี วิธีการลงลายมือชื่อ หรือมาตรการความปลอดภัยร่วมกันได้ตามความสมัครใจ", "PRINCIPLE 03");
+    h += '</div></section>';
+    h += '<section class="card"><span class="eyebrow">มาตรา 7–10</span><h3 style="margin-top:4px">ตารางเปรียบเทียบการทำหน้าที่แทนเอกสารกระดาษ</h3><div class="eta-table" role="table">';
+    [["ข้อความดิจิทัล", "มาตรา 7", "ห้ามปฏิเสธความมีผลผูกพันและบังคับใช้ทางกฎหมายของข้อความ เพียงเพราะเหตุที่ข้อความนั้นอยู่ในรูปแบบข้อมูลอิเล็กทรอนิกส์"],
+     ["การทำเป็นหนังสือ", "มาตรา 8", "ถือว่าได้ทำเป็นหนังสือแล้ว หากข้อความอยู่ในรูปแบบข้อมูลอิเล็กทรอนิกส์ที่สามารถเข้าถึงและนำกลับมาใช้ได้โดยความหมายไม่เปลี่ยนแปลง"],
+     ["การลงลายมือชื่อ", "มาตรา 9", "ถือว่ามีการลงลายมือชื่อแล้ว หากใช้วิธีการที่สามารถระบุตัวตนผู้ลงลายมือชื่อ และแสดงเจตนายอมรับข้อความในข้อมูลอิเล็กทรอนิกส์นั้น"],
+     ["เอกสารต้นฉบับ", "มาตรา 10", "ถือว่าเป็นเอกสารต้นฉบับ หากรักษาความครบถ้วนไม่ถูกดัดแปลงนับแต่สร้างเสร็จ และสามารถแสดงข้อความนั้นในภายหลังได้"]].forEach(function (r) {
+      h += '<div class="eta-row" role="row"><b>' + r[0] + '</b><span class="eta-tag">' + r[1] + '</span><span>' + r[2] + '</span></div>';
+    });
+    h += '</div></section>';
+    h += '<section class="card eta-split"><div><span class="eyebrow">มาตรา 9 และมาตรา 26</span><h3 style="margin-top:4px">ประเภทของลายมือชื่ออิเล็กทรอนิกส์</h3>';
+    h += '<h4>1. ลายมือชื่ออิเล็กทรอนิกส์ทั่วไป (มาตรา 9)</h4>' + etaList(["ใช้วิธีการที่สามารถระบุตัวตนผู้ลงนามได้ (Identity Verification)", "แสดงเจตนายอมรับข้อความดิจิทัล (Intent Assessment)", "ใช้วิธีการที่เหมาะสมตามพฤติการณ์หรือข้อตกลงของคู่สัญญา (เช่น อีเมล, OTP)"]);
+    h += '<h4 style="margin-top:12px">2. ลายมือชื่ออิเล็กทรอนิกส์ที่เชื่อถือได้ (มาตรา 26)</h4>' + etaList(["ข้อมูลสำหรับสร้างลายมือชื่อเชื่อมโยงไปยังผู้ลงนามเฉพาะบุคคลเท่านั้น", "อยู่ภายใต้การควบคุมของผู้ลงนามในขณะสร้างลายมือชื่อ", "สามารถตรวจพบการเปลี่ยนแปลงใดๆ เกิดขึ้นแก่ลายมือชื่อและข้อความนับแต่สร้างขึ้น", "กฎหมายสันนิษฐานล่วงหน้าว่าเป็นลายมือชื่อที่ถูกต้องและเชื่อถือได้ (เช่น Digital Signature/PKI)"]);
+    h += '</div><img src="slides/eta2.jpg" alt="ภาพประกอบลายมือชื่ออิเล็กทรอนิกส์" loading="lazy"></section>';
+    h += '<section class="card"><span class="eyebrow">มาตรา 13–24</span><h3 style="margin-top:4px">สัญญาออนไลน์ และระบบคำสั่งซื้ออัตโนมัติ</h3><div class="eta-grid">';
+    h += etaBox("คำเสนอ-คำสนองออนไลน์", "", "การทำเสนอและสนองสามารถทำเป็นข้อมูลอิเล็กทรอนิกส์ได้ สัญญามีผลสมบูรณ์เมื่อคำสนองไปถึงผู้รับตามเงื่อนไขที่กฎหมายกำหนด", "มาตรา 13 & 14");
+    h += etaBox("ระบบคำสั่งซื้ออัตโนมัติ", "", "สัญญาที่ทำผ่านระบบคำสั่งซื้ออัตโนมัติ (Automated Data System) มีผลผูกพันคู่สัญญา และบุคคลธรรมดามีสิทธิแจ้งถอนคำสั่งซื้อได้หากกรอกข้อมูลผิดพลาดโดยไม่มีโอกาสแก้ไข", "มาตรา 15 & 16");
+    h += etaBox("เวลาและสถานที่ส่ง-รับ", "", "การส่งถือว่าเกิดขึ้นเมื่อข้อมูลเข้าสู่ระบบสารสนเทศภายนอก การรับถือว่าเกิดขึ้นเมื่อข้อมูลเข้าสู่ระบบของผู้รับ ณ ที่ทำการงานของคู่สัญญา", "มาตรา 22–24");
+    h += '</div></section>';
+    h += '<section class="card"><span class="eyebrow">มาตรา 11–12</span><h3 style="margin-top:4px">การรับฟังพยานหลักฐานและการจัดเก็บรักษาเอกสาร</h3><div class="eta-grid two">';
+    h += '<div class="eta-box"><h4>การรับฟังเป็นพยานหลักฐาน (มาตรา 11)</h4>' + etaList(["ห้ามปฏิเสธการรับฟังข้อมูลอิเล็กทรอนิกส์เป็นพยานหลักฐานในคดีแพ่งและอาญา", "การชั่งน้ำหนักพยานให้พิเคราะห์ถึง: (1) ความน่าเชื่อถือของวิธีการสร้าง เก็บรักษา หรือส่งข้อความ (2) ความน่าเชื่อถือของวิธีการรักษาความครบถ้วนของข้อความ (3) วิธีการระบุตัวตนผู้ส่งข้อความ"]) + '</div>';
+    h += '<div class="eta-box"><h4>การจัดเก็บรักษาเอกสาร (มาตรา 12)</h4><p>ถือว่าได้จัดเก็บรักษาเอกสารตามกฎหมายแล้ว หากปฏิบัติสอดคล้องตามเงื่อนไข 3 ประการ</p>' + etaList(["ข้อมูลอิเล็กทรอนิกส์เข้าถึงและนำกลับมาใช้ได้โดยความหมายไม่เปลี่ยนแปลง", "จัดเก็บรักษาในรูปแบบที่คงสภาพเดิมนับแต่สร้างหรือส่ง", "มีการจัดเก็บข้อมูลเกี่ยวกับแหล่งกำเนิด ต้นทาง ปลายทาง วันและเวลาที่ส่งหรือรับ (Metadata)"]) + '</div>';
+    h += '</div></section>';
+    h += '<section class="card"><span class="eyebrow">ขอบเขตและข้อยกเว้น</span><h3 style="margin-top:4px">ขอบเขตการใช้บังคับและข้อยกเว้นทางกฎหมาย</h3><div class="eta-grid two">';
+    h += '<div class="eta-box ok"><h4>ขอบเขตการใช้บังคับกฎหมาย</h4>' + etaList(["ธุรกรรมทางแพ่งและพาณิชย์ทุกประเภท (Commercial Transactions)", "ธุรกรรมอิเล็กทรอนิกส์ของภาครัฐ (e-Government Services)", "การยื่นคำขอ คำแถลง การออกใบอนุญาต และการชำระค่าธรรมเนียมภาครัฐทางดิจิทัล"], "✓") + '</div>';
+    h += '<div class="eta-box no"><h4>ข้อยกเว้นตามกฎหมาย</h4>' + etaList(["กฎหมายเกี่ยวกับครอบครัว (เช่น การจดทะเบียนสมรส การหย่า)", "กฎหมายเกี่ยวกับมรดก (เช่น การทำพินัยกรรมตามแบบพิธี)", "ธุรกรรมเฉพาะที่มีพระราชกฤษฎีกากำหนดข้อยกเว้นมิให้นำกฎหมายนี้มาใช้บังคับ"], "✗") + '</div>';
+    h += '</div></section>';
+    h += '<section class="card"><span class="eyebrow">มาตรา 32–45</span><h3 style="margin-top:4px">การกำกับดูแลธุรกิจบริการและบทลงโทษ</h3><div class="eta-grid">';
+    h += etaBox("ระดับที่ 1: แจ้งให้ทราบ", "Notification Level", "ธุรกิจบริการที่มีความเสี่ยงต่ำ ต้องแจ้งให้ ETDA ทราบก่อนประกอบกิจการ");
+    h += etaBox("ระดับที่ 2: ขึ้นทะเบียน", "Registration Level", "ธุรกิจบริการที่มีผลกระทบต่อความน่าเชื่อถือ ต้องขึ้นทะเบียนก่อนประกอบกิจการ");
+    h += etaBox("ระดับที่ 3: รับใบอนุญาต", "Licensing Level", "ธุรกิจบริการที่มีผลกระทบต่อความมั่นคงหรือสาธารณะ ต้องได้รับใบอนุญาตก่อนประกอบกิจการ");
+    h += '</div><div class="eta-box warn" style="margin-top:14px"><h4>บทลงโทษตามกฎหมาย (Penalties)</h4>' + etaList(["การประกอบธุรกิจบริการโดยไม่แจ้ง ขึ้นทะเบียน หรือไม่ได้รับอนุญาต: จำคุกไม่เกิน 1 ถึง 3 ปี หรือปรับไม่เกิน 100,000 ถึง 300,000 บาท หรือทั้งจำทั้งปรับ", "การเปิดเผยข้อมูลโดยมิชอบหรือกระทำผิดเงื่อนไขใบอนุญาต: มีโทษปรับทางปกครองและอาญาตามที่กฎหมายกำหนด"]) + '<p class="sl-note">ตัวเลขโทษในสไลด์ระบุเป็นช่วง (1 ถึง 3 ปี / 100,000 ถึง 300,000 บาท) ควรตรวจกับตัวบทฉบับทางการก่อนนำไปอ้างอิง</p></div></section>';
+    h += '<section class="card"><span class="eyebrow">SOURCES</span><h3 style="margin-top:4px">รายการอ้างอิงและแหล่งข้อมูลทางกฎหมายตามสไลด์</h3><ol class="eta-src"><li>พระราชบัญญัติว่าด้วยธุรกรรมทางอิเล็กทรอนิกส์ พ.ศ. 2544 (และฉบับแก้ไขเพิ่มเติม พ.ศ. 2551, 2562) — ราชกิจจานุเบกษา</li><li>ประกาศคณะกรรมการธุรกรรมทางอิเล็กทรอนิกส์ เรื่อง มาตรฐานการลงลายมือชื่ออิเล็กทรอนิกส์ และนโยบายการกำกับดูแล</li><li>คู่มือการดำเนินงานตามกฎหมายว่าด้วยธุรกรรมทางอิเล็กทรอนิกส์ — สำนักงานพัฒนาธุรกรรมทางอิเล็กทรอนิกส์ (ETDA)</li><li>บทความวิจัยและเอกสารบรรยายสรุปกฎหมายธุรกรรมดิจิทัลไทย — สถาบันนิติธรรมาลัย และกรมคุ้มครองสิทธิและเสรีภาพ</li><li>รายงานการค้นคว้า Electronic Transactions Act Thailand (ETDA Legal Framework Review, 2024)</li></ol></section>';
+    return h + '</div>';
+  }
+
+  function pLaw() {
+    var L = LAW[ui.lawTab];
+    var h = head("law", "กฎหมายไทยที่เกี่ยวกับการซื้อขายออนไลน์และข้อมูลส่วนบุคคล");
+    h += '<div class="tabs" role="tablist">' + LAW.map(function (x, i) { return '<button class="tab" role="tab" type="button" aria-selected="' + (i === ui.lawTab) + '" data-act="lawtab" data-i="' + i + '">' + x.tab + '</button>'; }).join("") + '</div>';
+    h += '<article class="card"><span class="eyebrow">สรุปใจความสำคัญ</span><h2 style="margin-top:4px">' + L.title + '</h2><p>' + L.sum + '</p>';
+    h += '<div class="callout" style="margin-top:14px">' + ic("info") + '<div><b>อธิบายแบบเข้าใจง่าย</b><br>' + L.easy + '</div></div></article>';
+    L.blocks.forEach(function (b) {
+      h += '<section class="card"><h3>' + b.h + '</h3>';
+      if (b.p) h += '<p>' + b.p + '</p>';
+      if (b.chips) h += '<div class="chips" style="margin-top:12px">' + b.chips.map(function (c) { return '<span class="chip p">' + c + '</span>'; }).join("") + '</div>';
+      if (b.list) h += '<ul class="clean">' + b.list.map(function (c) { return '<li>' + c + '</li>'; }).join("") + '</ul>';
+      h += '</section>';
+    });
+    if (deckIdx(ui.lawTab).length) h += slidesCard();
+    if (ui.lawTab === 2) h += etaCard();
+    h += '<div class="grid two"><section class="card"><h3>ตัวอย่างสถานการณ์ในชีวิตจริง</h3><p>' + L.ex + '</p></section><section class="card"><h3>สิ่งที่ประชาชนควรรู้</h3><ul class="clean">' + L.know.map(function (k) { return '<li>' + k + '</li>'; }).join("") + '</ul></section></div>';
+    h += '<div class="src">แหล่งอ้างอิงทางการ: <b>' + L.org + '</b> <a href="' + L.url + '" target="_blank" rel="noopener">เปิดเว็บไซต์ต้นฉบับ ' + ic("ext") + '</a></div>';
+    h += lessonSrc("law");
+    h += chapQuiz("law") + pager("law");
+    return h;
+  }
+
+  function pEthics() {
+    var h = head("ethics", "ขายของออนไลน์อย่างไรให้ได้ใจลูกค้า ไม่ใช่แค่ได้ยอดขาย");
+    h += '<div>' + ETH.map(function (e, i) { return '<details class="acc"' + (i === 0 ? " open" : "") + '><summary><span class="num">' + (i + 1) + '</span>' + e.h + '</summary><div><p>' + e.p + '</p><div class="callout">' + ic("info") + '<div>' + e.d + '</div></div></div></details>'; }).join("") + '</div>';
+    h += '<section class="card"><span class="eyebrow">ลองตัดสินใจ</span><h2 style="margin-top:4px">สถานการณ์: เบอร์โทรลูกค้ากับโปรโมชัน</h2>';
+    h += '<p>ร้านค้าออนไลน์นำเบอร์โทรศัพท์ลูกค้าไปส่งโปรโมชันโดยไม่ได้แจ้งให้ทราบ คุณคิดว่าควรเลือกทางไหน กดเลือกเพื่อดูการวิเคราะห์</p>';
+    h += '<div class="grid two" style="margin-top:16px"><button class="choice" type="button" data-act="eth" data-v="A" aria-pressed="' + (ui.eth.v === "A") + '"><span class="tag">ทางเลือก A</span>นำข้อมูลไปใช้ทันทีเพื่อเพิ่มยอดขาย</button><button class="choice" type="button" data-act="eth" data-v="B" aria-pressed="' + (ui.eth.v === "B") + '"><span class="tag">ทางเลือก B</span>แจ้งวัตถุประสงค์ และดำเนินการตามหลักเกณฑ์การคุ้มครองข้อมูลก่อน</button></div>';
+    if (ui.eth.v === "A") h += '<div class="result bad"><h4>ผลกระทบของทางเลือก A</h4><ul class="clean"><li>ยอดขายอาจพุ่งระยะสั้น แต่ลูกค้าที่ไม่ได้ยินยอมรู้สึกถูกละเมิดความเป็นส่วนตัว</li><li>เสี่ยงต่อการร้องเรียนและความรับผิดตามกฎหมายคุ้มครองข้อมูลส่วนบุคคล</li><li>ความไว้วางใจลดลง ลูกค้าอาจบล็อกหรือเลิกซื้อ และบอกต่อในทางลบ</li></ul><p style="margin-top:10px"><b>สรุป:</b> ได้ประโยชน์เร็ว แต่ต้นทุนระยะยาวสูงกว่ามาก ไม่ควรเลือก</p></div>';
+    if (ui.eth.v === "B") h += '<div class="result good"><h4>ผลกระทบของทางเลือก B</h4><ul class="clean"><li>ลูกค้ารู้ว่าข้อมูลถูกใช้ทำอะไร และเลือกได้ว่าจะรับโปรโมชันหรือไม่</li><li>ลดความเสี่ยงทางกฎหมาย และสร้างภาพลักษณ์ร้านที่น่าเชื่อถือ</li><li>รายชื่อที่ยินยอมเป็นกลุ่มที่สนใจจริง ทำให้การตลาดมีคุณภาพกว่า</li></ul><p style="margin-top:10px"><b>สรุป:</b> ช้ากว่าเล็กน้อย แต่ยั่งยืนและปลอดภัยกว่า ควรเลือกทางนี้</p></div>';
+    if (!ui.eth.v) h += '<div class="callout" style="margin-top:14px">' + ic("info") + '<div>ลองเลือกทางเลือกด้านบนเพื่อดูผลกระทบ</div></div>';
+    h += '</section>';
+    h += lessonSrc("ethics");
+    h += chapQuiz("ethics") + pager("ethics");
+    return h;
+  }
+
+  function pSecurity() {
+    var T = SEC[ui.secTab];
+    var h = head("security", "รู้ทันภัยออนไลน์ 5 ประเภท ก่อนที่จะเป็นเหยื่อ");
+    h += '<div class="tabs" role="tablist">' + SEC.map(function (x, i) { return '<button class="tab" role="tab" type="button" aria-selected="' + (i === ui.secTab) + '" data-act="sectab" data-i="' + i + '">' + (i + 1) + '. ' + x.t + '</button>'; }).join("") + '</div>';
+    h += '<article class="card"><span class="eyebrow">' + T.th + '</span><h2 style="margin-top:4px">' + T.t + '</h2><div class="fields" style="margin-top:14px">';
+    h += '<div class="field"><h4>ความหมาย</h4><p>' + T.mean + '</p></div><div class="field"><h4>วิธีการทำงานของมิจฉาชีพ</h4><p>' + T.how + '</p></div>';
+    h += '<div class="field alert"><h4>' + ic("warn") + ' สัญญาณเตือน</h4><ul class="clean">' + T.sign.map(function (s) { return '<li>' + s + '</li>'; }).join("") + '</ul></div><div class="field"><h4>ผลกระทบ</h4><p>' + T.imp + '</p></div>';
+    h += '<div class="field safe"><h4>' + ic("security") + ' วิธีป้องกัน</h4><ul class="clean">' + T.prev.map(function (s) { return '<li>' + s + '</li>'; }).join("") + '</ul></div><div class="field"><h4>สิ่งที่ควรทำเมื่อเกิดเหตุ</h4><p>' + T.act + '</p></div>';
+    h += '</div></article>';
+    h += '<section class="card emerg"><span class="eyebrow" style="color:var(--bad)">EMERGENCY GUIDE</span><h2 style="margin-top:4px">ถ้าโดนหลอกออนไลน์ ต้องทำอย่างไร?</h2><p>สายด่วน AOC (ศูนย์ปฏิบัติการแก้ไขปัญหาอาชญากรรมออนไลน์) รับเรื่องตลอด 24 ชั่วโมง</p><div style="margin-top:8px"><span class="hotline">' + ic("phone") + ' 1441</span></div>';
+    h += '<ol class="stepper">' + EMERG.map(function (s) { return '<li><div><b>' + s[0] + '</b><p style="font-size:15px;color:var(--muted)">' + s[1] + '</p></div></li>'; }).join("") + '</ol>';
+    h += '<div class="callout warn" style="margin-top:16px">' + ic("warn") + '<div><b>ช่วงเวลาสำคัญ</b><br>ยิ่งแจ้งเร็ว โอกาสระงับบัญชีปลายทางก่อนเงินถูกโอนต่อยิ่งสูง AOC 1441 ให้บริการทางสายด่วนเท่านั้น ไม่มีช่องทางติดต่อผ่านโซเชียล หากมีใครอ้างว่าเป็น AOC แล้วทักมาทางแชต ให้ระวัง</div></div></section>';
+    h += lessonSrc("security");
+    h += chapQuiz("security") + pager("security");
+    return h;
+  }
+
+  function pCase() {
+    var tabs = ["วิเคราะห์ 3 มิติ", "จุดตัดสินใจ", "แก้ไขและบทเรียน"];
+    var h = head("case", "ร้านค้าออนไลน์กับข้อมูลลูกค้าที่รั่วไหล");
+    h += '<article class="card"><span class="eyebrow">เนื้อเรื่อง</span><h2 style="margin-top:4px">ร้านค้าออนไลน์กับข้อมูลลูกค้าที่รั่วไหล</h2><p>ร้านค้าออนไลน์แห่งหนึ่งมีลูกค้าประมาณ 2,000 คน เก็บชื่อ เบอร์โทรศัพท์ ที่อยู่ และประวัติการสั่งซื้อของลูกค้าไว้ในระบบ</p><p>วันหนึ่งพนักงานได้รับข้อความจากบุคคลที่อ้างว่าเป็นผู้ให้บริการระบบ และขอรหัสผ่านเพื่อเข้าไปแก้ไขปัญหา พนักงานหลงเชื่อและส่งข้อมูลให้ ทำให้ข้อมูลลูกค้ารั่วไหลออกไป ต่อมามีลูกค้าหลายคนได้รับข้อความหลอกให้โอนเงิน</p></article>';
+    h += '<section class="card"><h3>ผู้เกี่ยวข้องในเหตุการณ์</h3><div class="fields">';
+    [["เจ้าของร้าน", "ผู้ควบคุมข้อมูลส่วนบุคคล ต้องรับผิดชอบเรื่องมาตรการรักษาความปลอดภัยและการแจ้งเหตุ"], ["พนักงาน", "ถูกหลอกและส่งรหัสผ่าน เป็นจุดเริ่มต้นของเหตุ"], ["ลูกค้า 2,000 คน", "เจ้าของข้อมูลที่ได้รับผลกระทบ เสี่ยงถูกหลอกต่อ"], ["มิจฉาชีพ", "ผู้แอบอ้างเป็นผู้ให้บริการ และผู้ส่งข้อความหลอกลูกค้า"]].forEach(function (x) { h += '<div class="field"><h4>' + x[0] + '</h4><p>' + x[1] + '</p></div>'; });
+    h += '</div></section>';
+    h += '<div class="tabs" role="tablist">' + tabs.map(function (x, i) { return '<button class="tab" role="tab" type="button" aria-selected="' + (i === ui.caseTab) + '" data-act="casetab" data-i="' + i + '">' + x + '</button>'; }).join("") + '</div>';
+    if (ui.caseTab === 0) {
+      h += '<div class="grid two">';
+      h += '<section class="card"><h3>1. มิติด้านกฎหมาย</h3><h4>ประเด็นทางกฎหมาย</h4><ul class="clean"><li>ข้อมูลลูกค้าเป็นข้อมูลส่วนบุคคลตาม PDPA ร้านจึงมีหน้าที่รักษาความมั่นคงปลอดภัยของข้อมูล</li><li>เมื่อเกิดเหตุรั่วไหล ต้องแจ้งเหตุต่อ PDPC โดยเร็ว (โดยทั่วไปภายใน 72 ชั่วโมงนับแต่ทราบเหตุ) และแจ้งลูกค้าหากมีความเสี่ยงสูง</li><li>การกระทำของมิจฉาชีพอาจเข้าข่ายความผิดตามกฎหมายคอมพิวเตอร์และกฎหมายอาญา</li></ul><h4 style="margin-top:12px">ใครรับผิดชอบ</h4><p>ผู้ควบคุมข้อมูล (เจ้าของร้าน) มีหน้าที่หลักตาม PDPA ส่วนผู้ลงมือหลอกลวงรับผิดตามกฎหมายที่เกี่ยวข้อง การกำหนดความรับผิดจริงขึ้นกับข้อเท็จจริงและการพิจารณาของหน่วยงานที่มีอำนาจ</p></section>';
+      h += '<section class="card"><h3>2. มิติด้านจริยธรรม</h3><h4>พนักงานและเจ้าของร้านควรทำอย่างไร</h4><ul class="clean"><li>บอกความจริงกับลูกค้าทันที ไม่ปกปิดเพื่อรักษาภาพลักษณ์</li><li>ช่วยลูกค้าป้องกันความเสียหาย เช่น เตือนให้ระวังข้อความโอนเงินที่อ้างชื่อร้าน</li><li>รับผิดชอบและแก้ไขระบบ ไม่ปัดความผิดไปที่พนักงานคนเดียว</li></ul><h4 style="margin-top:12px">ผลต่อความไว้วางใจ</h4><p>ลูกค้าอาจเสียความเชื่อมั่น แต่ถ้าร้านแจ้งเร็วและแก้ไขจริงจัง ความเสียหายต่อความไว้วางใจจะน้อยกว่าการปกปิด</p></section>';
+      h += '<section class="card"><h3>3. มิติด้านความปลอดภัย</h3><h4>ช่องโหว่ของระบบ</h4><ul class="clean"><li>พนักงานตกเป็นเหยื่อ Social Engineering เพราะไม่มีขั้นตอนยืนยันตัวตนผู้ติดต่อ</li><li>ส่งรหัสผ่านทางข้อความได้ และไม่มี 2FA ที่ช่วยกันบัญชีที่รหัสหลุด</li><li>ข้อมูลลูกค้าอาจถูกเข้าถึงได้เกินจำเป็น ไม่แยกสิทธิตามหน้าที่</li></ul><h4 style="margin-top:12px">ควรป้องกันอย่างไร</h4><p>เปิด 2FA จำกัดสิทธิ อบรมพนักงาน ตั้งกฎว่าบริการจริงจะไม่ขอรหัสผ่านทางแชต และเก็บบันทึกการเข้าถึงระบบ</p></section>';
+      h += '</div>';
+    }
+    if (ui.caseTab === 1) {
+      var DEC = [
+        { q: "จุดตัดสินใจที่ 1: พนักงานได้รับข้อความขอรหัสผ่านจากผู้อ้างว่าเป็นผู้ให้บริการระบบ ควรทำอย่างไร?", o: [["ส่งรหัสให้ เพราะเกรงว่าระบบจะล่ม", false, "นี่คือสิ่งที่ทำให้เกิดเหตุ ผู้ให้บริการจริงไม่ขอรหัสผ่านทางข้อความ"], ["ไม่ส่ง และยืนยันกับผู้ให้บริการผ่านช่องทางทางการที่มีอยู่แล้ว พร้อมแจ้งเจ้าของร้าน", true, "ถูกต้อง การยืนยันผ่านช่องทางที่เรารู้จักอยู่แล้วคือหัวใจของการกันภัยประเภทนี้"]] },
+        { q: "จุดตัดสินใจที่ 2: เจ้าของร้านรู้ว่าข้อมูลน่าจะรั่ว แต่กลัวเสียชื่อเสียง ควรทำอย่างไร?", o: [["รอดูก่อนว่าลูกค้าจะเดือดร้อนไหม", false, "การรอทำให้ลูกค้าเสี่ยงมากขึ้น และอาจเกินเวลาที่กฎหมายกำหนดให้แจ้งเหตุ"], ["อุดช่องโหว่ ประเมินความเสียหาย แจ้งเหตุตามกฎหมาย และเตือนลูกค้าทันที", true, "ถูกต้อง การโปร่งใสและลงมือเร็วช่วยลดความเสียหายของทุกฝ่าย"]] }
+      ];
+      h += DEC.map(function (d, k) {
+        var sel = ui.dec[k];
+        var s = '<section class="card"><h3>' + d.q + '</h3><div class="grid two">';
+        d.o.forEach(function (o, j) { s += '<button class="choice" type="button" data-act="dec" data-k="' + k + '" data-j="' + j + '" aria-pressed="' + (sel === j) + '">' + o[0] + '</button>'; });
+        s += '</div>';
+        if (sel !== undefined) s += '<div class="result ' + (d.o[sel][1] ? "good" : "bad") + '"><h4>' + (d.o[sel][1] ? "เลือกได้เหมาะสม" : "ลองคิดอีกครั้ง") + '</h4><p>' + d.o[sel][2] + '</p></div>';
+        return s + '</section>';
+      }).join("");
+    }
+    if (ui.caseTab === 2) {
+      h += '<div class="grid two"><section class="card"><h3>วิธีแก้ไขปัญหา</h3><ol class="stepper" style="margin-top:6px">' + ["เปลี่ยนรหัสผ่านและตัดการเข้าถึงที่ผิดปกติทันที", "ประเมินว่าข้อมูลอะไรรั่วและกระทบลูกค้ากี่คน", "แจ้งเหตุต่อ PDPC และแจ้งลูกค้าให้ระวังข้อความหลอกลวง", "ช่วยลูกค้าที่เสียหายติดต่อธนาคารและช่องทางแจ้งความ", "ปรับปรุงระบบและกระบวนการ แล้วบันทึกเหตุการณ์ไว้"].map(function (x) { return '<li><div>' + x + '</div></li>'; }).join("") + '</ol></section>';
+      h += '<div style="display:flex;flex-direction:column;gap:16px;min-width:0"><section class="card"><h3>บทเรียนที่ได้รับ</h3><ul class="clean"><li>ภัยเริ่มจาก \"คน\" ได้ง่ายกว่าจากเทคโนโลยี</li><li>ข้อมูลที่เก็บมากเกินจำเป็นคือความเสี่ยงที่ร้านต้องแบกเอง</li><li>การแจ้งเหตุอย่างโปร่งใสช่วยรักษาความไว้วางใจ</li></ul></section>';
+      h += '<section class="card"><h3>ข้อเสนอแนะไม่ให้เกิดซ้ำ</h3><ul class="clean"><li>อบรมพนักงานเรื่องการหลอกลวงเป็นประจำ</li><li>เปิด 2FA ทุกบัญชีที่เกี่ยวกับระบบ</li><li>จำกัดสิทธิเข้าถึงข้อมูลตามหน้าที่</li><li>มีแผนรับมือเหตุข้อมูลรั่วที่ซ้อมได้จริง</li><li>เก็บข้อมูลลูกค้าเท่าที่จำเป็น และลบเมื่อหมดความจำเป็น</li></ul></section></div></div>';
+    }
+    h += lessonSrc("case");
+    h += chapQuiz("case") + pager("case");
+    return h;
+  }
+
+  /* ----- quiz ----- */
+  function pctOf(r) { return r ? Math.round(r.score / r.total * 100) : null; }
+  function pQuiz() {
+    var Qs = ui.q;
+    var h = head("quiz", "วัดความรู้ก่อนเรียนและหลังเรียน แล้วดูว่าพัฒนาขึ้นแค่ไหน");
+    if (Qs.phase === "menu" && !S.done.pre) h += '<div class="callout warn">' + ic("warn") + '<div><b>ทำแบบทดสอบก่อนเรียนเพื่อปลดล็อก</b><br>ส่วนต้นของแต่ละบทเปิดอ่านได้แล้ว เมื่อส่ง Pre-test เนื้อหาที่เหลือและแบบทดสอบท้ายบทจะเปิดทั้งหมด</div></div>';
+    if (Qs.phase === "menu") {
+      h += '<div class="grid two">';
+      ["pre", "post"].forEach(function (t) {
+        var r = S.quiz[t];
+        h += '<section class="card"><span class="eyebrow">' + (t === "pre" ? "Pre-test" : "Post-test") + '</span><h2 style="margin-top:4px">' + QUIZ[t].title + '</h2><p>' + (t === "pre" ? "10 ข้อ วัดความรู้พื้นฐานก่อนเรียน ยังไม่เฉลยระหว่างทำ" : "10 ข้อ ครอบคลุมกฎหมาย จริยธรรม ความปลอดภัย และสถานการณ์จำลอง") + '</p>';
+        h += '<p style="margin-top:10px;color:var(--muted)">' + (r ? 'คะแนนล่าสุด: <b style="color:var(--fg)">' + r.score + '/' + r.total + ' (' + pctOf(r) + '%)</b>' : 'ยังไม่ได้ทำ') + '</p>';
+        h += '<div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button" data-act="qstart" data-t="' + t + '">' + (r ? "ทำอีกครั้ง" : "เริ่มทำแบบทดสอบ") + '</button>' + (r ? '<button class="btn alt" type="button" data-act="qview" data-t="' + t + '">ดูเฉลย</button>' : '') + '</div></section>';
+      });
+      h += '</div>';
+      h += compare();
+      h += '<section class="card" data-allstats></section>';
+      if (!(S.quiz.pre && S.quiz.post)) h += '<div class="callout">' + ic("info") + '<div>ทำทั้งสองชุดเพื่อดูการเปรียบเทียบคะแนนก่อนเรียนและหลังเรียน แนะนำให้ทำ Pre-test ก่อนอ่านบทเรียน และทำ Post-test หลังเรียนจบ</div></div>';
+    } else if (Qs.phase === "run") {
+      var qs = QUIZ[Qs.type].qs, q = qs[Qs.i], ans = Qs.ans, answered = ans.filter(function (x) { return x !== undefined && x !== null; }).length;
+      h += '<section class="card qwrap"><div class="qtop"><span>' + QUIZ[Qs.type].title + '</span><span>ข้อ <b>' + (Qs.i + 1) + '</b> / ' + qs.length + ' · ตอบแล้ว <b>' + answered + '</b></span></div>';
+      h += '<div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="' + qs.length + '" aria-valuenow="' + answered + '"><i style="width:' + (answered / qs.length * 100) + '%"></i></div>';
+      h += '<div class="qdots">' + qs.map(function (x, i) { return '<button class="qdot ' + (i === Qs.i ? "cur" : (ans[i] != null ? "ans" : "")) + '" type="button" data-act="qgo" data-i="' + i + '" aria-label="ไปข้อ ' + (i + 1) + '">' + (i + 1) + '</button>'; }).join("") + '</div>';
+      h += '<div class="qq">' + (Qs.i + 1) + '. ' + q.q + '</div><div class="opts" role="radiogroup">';
+      q.o.forEach(function (o, j) { h += '<button class="opt" type="button" role="radio" aria-checked="' + (ans[Qs.i] === j) + '" data-act="qpick" data-j="' + j + '"><span class="l">' + "กขคง".charAt(j) + '</span><span>' + o + '</span></button>'; });
+      h += '</div><div class="qnav"><button class="btn alt" type="button" data-act="qprev"' + (Qs.i === 0 ? " disabled" : "") + '>' + ic("left") + ' ก่อนหน้า</button>';
+      h += (Qs.i < qs.length - 1 ? '<button class="btn alt" type="button" data-act="qnext">ถัดไป ' + ic("right") + '</button>' : '<span style="color:var(--muted);font-size:14px">นี่คือข้อสุดท้าย</span>');
+      h += '</div><div class="qnav" style="border-top:1px solid var(--line);padding-top:16px"><span style="color:var(--muted);font-size:14.5px">' + (answered < qs.length ? 'ยังไม่ได้ตอบอีก ' + (qs.length - answered) + ' ข้อ' : 'ตอบครบทุกข้อแล้ว ตรวจทานได้ก่อนส่ง') + '</span><span style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn alt" type="button" data-act="qquit">ยกเลิก</button><button class="btn" type="button" data-act="qsubmit"' + (answered < qs.length ? " disabled" : "") + '>ส่งคำตอบ ' + ic("check") + '</button></span></div></section>';
+    } else {
+      var r = S.quiz[Qs.type], qs2 = QUIZ[Qs.type].qs, p = pctOf(r);
+      var adv = p >= 80 ? ["good", "ยอดเยี่ยม! คุณเข้าใจเนื้อหาในระดับดีมาก ลองนำไปแนะนำคนรอบตัวได้เลย"] : p >= 50 ? ["warn", "ทำได้ดี แต่ยังมีบางหัวข้อควรทบทวน ดูข้อที่ผิดด้านล่างแล้วกลับไปอ่านบทเรียนที่เกี่ยวข้อง"] : ["bad", "ยังต้องทบทวนอีกหน่อย ลองกลับไปอ่านบทเรียนทั้งสามมิติอีกครั้งแล้วทำใหม่ ไม่ต้องกังวล ทุกคนเริ่มจากจุดนี้"];
+      h += '<section class="card"><div class="score-top"><div class="score-ring" style="--p:' + p + '"><div><span><b>' + p + '%</b><small>' + r.score + ' / ' + r.total + ' ข้อ</small></span></div></div><div style="flex:1;min-width:220px"><span class="eyebrow">' + QUIZ[Qs.type].title + '</span><h2 style="margin-top:4px">ผลคะแนนของคุณ</h2><div class="kpis"><span class="kpi g">ถูก ' + r.score + ' ข้อ</span><span class="kpi b">ผิด ' + (r.total - r.score) + ' ข้อ</span></div></div></div>';
+      h += '<div class="callout ' + adv[0] + '" style="margin-top:16px">' + ic("info") + '<div><b>คำแนะนำ</b><br>' + adv[1] + '</div></div></section>';
+      h += compare();
+      h += '<section class="card" data-allstats></section>';
+      h += '<section class="card"><h3>เฉลยพร้อมคำอธิบายทุกข้อ</h3><div class="review" style="margin-top:12px">';
+      qs2.forEach(function (q, i) {
+        var mine = r.answers[i], ok = mine === q.a;
+        h += '<div class="rv ' + (ok ? "ok" : "no") + '"><b>' + (i + 1) + '. ' + q.q + '</b><div class="opts">';
+        q.o.forEach(function (o, j) { var c = j === q.a ? "ok" : (j === mine ? "no" : ""); h += '<div class="opt ' + c + '" style="cursor:default"><span class="l">' + "กขคง".charAt(j) + '</span><span>' + o + (j === q.a ? ' <b>(คำตอบที่ถูก)</b>' : '') + (j === mine && !ok ? ' <b>(คำตอบของคุณ)</b>' : '') + '</span></div>'; });
+        h += '</div><div class="expl"><b>' + (ok ? "ตอบถูก · " : "ตอบผิด · ") + '</b>' + q.e + '</div></div>';
+      });
+      h += '</div></section><div class="pager"><button class="btn alt" type="button" data-act="qmenu">กลับหน้าแบบทดสอบ</button><button class="btn alt" type="button" data-act="qstart" data-t="' + Qs.type + '">ทำอีกครั้ง</button>' + (Qs.type === "pre" ? '<a class="btn" href="#law">เริ่มบทที่ 1: กฎหมายดิจิทัล ' + ic("right") + '</a>' : '') + '</div>';
+    }
+    h += pager("quiz");
+    return h;
+  }
+  function compare() {
+    var a = S.quiz.pre, b = S.quiz.post;
+    if (!a && !b) return "";
+    var h = '<section class="card"><span class="eyebrow">PROGRESS</span><h3 style="margin-top:4px">เปรียบเทียบคะแนนก่อนเรียนและหลังเรียน</h3><div class="bars">';
+    h += '<div class="bar-row"><span>ก่อนเรียน</span><div class="bar pre"><i style="width:' + (a ? pctOf(a) : 0) + '%"></i></div><b>' + (a ? pctOf(a) + "%" : "—") + '</b></div>';
+    h += '<div class="bar-row"><span>หลังเรียน</span><div class="bar post"><i style="width:' + (b ? pctOf(b) : 0) + '%"></i></div><b>' + (b ? pctOf(b) + "%" : "—") + '</b></div></div>';
+    if (a && b) {
+      var d = pctOf(b) - pctOf(a);
+      h += '<div class="callout ' + (d > 0 ? "good" : d < 0 ? "warn" : "") + '" style="margin-top:16px">' + ic("info") + '<div><b>' + (d > 0 ? "พัฒนาขึ้น " + d + " จุดเปอร์เซ็นต์" : d < 0 ? "คะแนนลดลง " + (-d) + " จุดเปอร์เซ็นต์" : "คะแนนเท่าเดิม") + '</b><br>' + (d > 0 ? "คะแนนหลังเรียนสูงกว่าก่อนเรียน แสดงว่าความรู้เพิ่มขึ้นจากการเรียน" : d < 0 ? "ลองทบทวนบทเรียนที่ยังไม่แม่น แล้วทำ Post-test ใหม่อีกครั้ง" : "ลองทบทวนข้อที่ผิด แล้วทำ Post-test ใหม่เพื่อดูพัฒนาการ") + '</div></div>';
+    }
+    return h + '</section>';
+  }
+
+  function pRefs() {
+    var R = [
+      ["สำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล (PDPC)", "เว็บไซต์หลักและข้อมูลเกี่ยวกับ พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562", "https://www.pdpc.or.th", true],
+      ["สำนักงานพัฒนาธุรกรรมทางอิเล็กทรอนิกส์ (ETDA)", "Digital Law: พ.ร.บ.ว่าด้วยธุรกรรมทางอิเล็กทรอนิกส์ และฉบับแก้ไขเพิ่มเติม", "https://etda.or.th/getattachment/2afaac6e-d825-48d4-9207-66ef3db6002c/Digital-Law.aspx", true],
+      ["กระทรวงดิจิทัลเพื่อเศรษฐกิจและสังคม (ดีอี)", "ศูนย์ AOC 1441 ศูนย์ปฏิบัติการแก้ไขปัญหาอาชญากรรมออนไลน์", "https://www.mdes.go.th/AOC1441/En", true],
+      ["สำนักงานตำรวจแห่งชาติ", "Thai Police Online ระบบแจ้งความออนไลน์", "https://www.thaipoliceonline.go.th", true],
+      ["ราชกิจจานุเบกษา", "ตัวบทกฎหมายฉบับทางการ รวมถึง พ.ร.บ.ว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์ (ฉบับที่ 2) พ.ศ. 2560", "https://ratchakitcha.soc.go.th", true],
+      [SRC.cert[0], SRC.cert[1], SRC.cert[2], true, SRC.cert[3]],
+      ["คู่มือ PDPA สำหรับประชาชน (ฉบับ 23 มิถุนายน 2565)", "จัดทำโดย สำนักงานคณะกรรมการคุ้มครองข้อมูลส่วนบุคคล เผยแพร่ผ่านศูนย์ข้อมูลข่าวสาร สำนักงานคณะกรรมการข้อมูลข่าวสารของราชการ", "https://infocenter.oic.go.th/FILEWEB/CABINFOCENTER8/DRAWER055/GENERAL/DATA0001/00001814.PDF", true]
+    ];
+    var h = head("refs", "แหล่งข้อมูลทางการที่ใช้ประกอบบทเรียน");
+    h += '<div style="display:flex;flex-direction:column;gap:12px">' + R.map(function (r, i) { return '<section class="card ref"><div style="min-width:0"><span class="chip c">แหล่งที่ ' + (i + 1) + '</span><h3 style="margin-top:8px">' + r[0] + '</h3><p>' + r[1] + '</p><p class="u">' + r[2] + '</p><p style="font-size:14px;color:var(--muted)">วันที่เข้าถึงข้อมูล: ' + (r[4] || TODAY) + '</p></div><a class="btn alt" href="' + r[2] + '" target="_blank" rel="noopener">เปิดเว็บไซต์ต้นฉบับ ' + ic("ext") + '</a></section>'; }).join("") + '</div>';
+    h += '<div class="callout warn">' + ic("warn") + '<div><b>หมายเหตุ</b><br>เนื้อหาในเว็บนี้ใช้เพื่อการเรียนรู้ ไม่ใช่คำปรึกษาทางกฎหมาย เลขมาตราและอัตราโทษควรตรวจสอบจากฉบับทางการล่าสุด และข้อมูลช่องทางติดต่ออาจเปลี่ยนแปลงได้</div></div>';
+    h += '<section class="credit"><span class="eyebrow" style="color:#9cc6f5">CREDITS</span><div class="credit-flex"><figure class="credit-photo"><img src="data:image/jpeg;base64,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" alt="ภาพผู้จัดทำ นายปรัชชวิน ตันหยง" width="360" height="480"></figure><div class="credit-body"><h2 style="margin-top:4px">เครดิตผู้จัดทำ</h2><dl><dt>ชื่อผู้จัดทำ</dt><dd>นายปรัชชวิน ตันหยง</dd><dt>สาขา</dt><dd>DBT</dd><dt>โครงการ</dt><dd>STORLAW</dd></dl></div></div></section>';
+    h += pager("refs");
+    return h;
+  }
+
+
+  /* ---------- shared scores: everyone's average (db capability) ---------- */
+  var DBX = { db: null, uid: null, loading: true, failed: false, readOnly: false, fresh: false, slow: false, docs: [], q: Promise.resolve(), full: false };
+  function pc(r) {
+    if (!r || typeof r.score !== "number" || typeof r.total !== "number" || r.total <= 0) return null;
+    return Math.max(0, Math.min(100, Math.round(r.score / r.total * 100)));
+  }
+  function avg(a) { return a.length ? Math.round(a.reduce(function (x, y) { return x + y; }, 0) / a.length) : null; }
+  function sharedStats() {
+    var pre = [], post = [], gain = [], people = 0;
+    DBX.docs.forEach(function (x) {
+      var d = x.d || {}, a = pc(d.pre), b = pc(d.post);
+      if (a !== null || b !== null) people++;
+      if (a !== null) pre.push(a);
+      if (b !== null) post.push(b);
+      if (a !== null && b !== null) gain.push(b - a);
+    });
+    return { people: people, pre: avg(pre), preN: pre.length, post: avg(post), postN: post.length, gain: avg(gain), gainN: gain.length };
+  }
+  function vs(mine, all) {
+    if (mine === null || all === null) return "";
+    var d = mine - all;
+    return d > 0 ? "สูงกว่าค่าเฉลี่ย " + d + " จุด" : d < 0 ? "ต่ำกว่าค่าเฉลี่ย " + (-d) + " จุด" : "เท่ากับค่าเฉลี่ย";
+  }
+  function statsHtml() {
+    var h = '<span class="eyebrow">ALL LEARNERS</span><h2 style="margin-top:4px">คะแนนเฉลี่ยของผู้เข้าใช้ทั้งหมด</h2>';
+    if (DBX.failed) return h + '<p style="color:var(--muted)">ยังเชื่อมต่อระบบคะแนนรวมไม่ได้ในมุมมองนี้ คะแนนของคุณยังบันทึกในเบราว์เซอร์ตามปกติ</p>';
+    if (DBX.loading) return h + '<p style="color:var(--muted)">กำลังโหลดคะแนนรวม' + (DBX.slow ? ' ยังเชื่อมต่อไม่ได้ในตอนนี้ ลองรอสักครู่' : '...') + '</p>';
+    var st = sharedStats();
+    if (!st.people) return h + '<p style="color:var(--muted)">ยังไม่มีใครส่งแบบทดสอบ ทำแบบทดสอบก่อนเรียนหรือหลังเรียน แล้วคะแนนของคุณจะเริ่มเป็นข้อมูลชุดแรก</p>' + (DBX.readOnly ? roNote() : "");
+    var mp = pc(S.quiz.pre), mq = pc(S.quiz.post);
+    h += '<div class="avg-grid"><div class="tile"><small>ผู้ทำแบบทดสอบ</small><b>' + st.people + '</b><small>คน</small></div>' +
+      '<div class="tile"><small>เฉลี่ยก่อนเรียน</small><b>' + (st.pre === null ? "—" : st.pre + "%") + '</b><small>จาก ' + st.preN + ' คน</small></div>' +
+      '<div class="tile"><small>เฉลี่ยหลังเรียน</small><b>' + (st.post === null ? "—" : st.post + "%") + '</b><small>จาก ' + st.postN + ' คน</small></div>' +
+      '<div class="tile"><small>พัฒนาการเฉลี่ย</small><b>' + (st.gain === null ? "—" : (st.gain > 0 ? "+" : "") + st.gain) + '</b><small>' + (st.gain === null ? "ยังไม่มีคนทำครบสองชุด" : "จุด จากคนที่ทำครบ " + st.gainN + " คน") + '</small></div></div>';
+    h += '<div class="bars"><div class="bar-row"><span>เฉลี่ยก่อนเรียน</span><div class="bar pre"><i style="width:' + (st.pre || 0) + '%"></i></div><b>' + (st.pre === null ? "—" : st.pre + "%") + '</b></div>' +
+      '<div class="bar-row"><span>เฉลี่ยหลังเรียน</span><div class="bar post"><i style="width:' + (st.post || 0) + '%"></i></div><b>' + (st.post === null ? "—" : st.post + "%") + '</b></div></div>';
+    if (mp !== null || mq !== null) {
+      h += '<ul class="clean" style="margin-top:14px">' + (mp !== null ? '<li>ก่อนเรียน: คุณได้ ' + mp + '% ' + vs(mp, st.pre) + '</li>' : '') + (mq !== null ? '<li>หลังเรียน: คุณได้ ' + mq + '% ' + vs(mq, st.post) + '</li>' : '') + '</ul>';
+    }
+    if (DBX.readOnly) h += roNote();
+    if (!DBX.fresh) h += '<p style="margin-top:10px;font-size:13.5px;color:var(--muted)">ข้อมูลอาจยังไม่ล่าสุด กำลังรอการอัปเดต</p>';
+    return h + '<p style="margin-top:12px;font-size:13.5px;color:var(--muted)">นับจากคะแนนล่าสุดของแต่ละคน ไม่แสดงชื่อหรือข้อมูลส่วนตัวของใคร</p>';
+  }
+  function roNote() { return '<div class="callout warn" style="margin-top:14px">' + ic("warn") + '<div>บัญชีนี้ดูคะแนนรวมได้อย่างเดียว คะแนนของคุณจึงยังไม่ถูกนับรวม ถ้าต้องการให้นับ ให้เจ้าของเว็บเปิดสิทธิ์ผู้ร่วมใช้งาน (Contributor) ในเมนูแชร์</div></div>'; }
+  function paintStats() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-allstats]"), function (el) { el.innerHTML = statsHtml(); });
+  }
+  function ownPayload() {
+    var o = {};
+    ["pre", "post"].forEach(function (t) { var r = S.quiz[t]; if (r) o[t] = { score: r.score, total: r.total }; });
+    return o;
+  }
+  function sameScores(d, o) {
+    return ["pre", "post"].every(function (t) {
+      var a = d && d[t], b = o[t];
+      return (!a && !b) || (a && b && a.score === b.score && a.total === b.total);
+    });
+  }
+  function queueWrite(fn) {
+    DBX.q = DBX.q.then(fn).catch(function (e) {
+      if (e && e.code === "invalid_argument") DBX.readOnly = true;
+      if (e && e.code === "quota_exceeded") DBX.full = true;
+      paintStats();
+    });
+  }
+  function pushScore() {
+    if (!DBX.db || !DBX.uid || DBX.readOnly) return;
+    var o = ownPayload();
+    queueWrite(function () {
+      var ref = DBX.db.collection("scores").doc(DBX.uid);
+      if (!o.pre && !o.post) return ref.delete();
+      var body = { updated: Date.now() };
+      if (o.pre) body.pre = o.pre;
+      if (o.post) body.post = o.post;
+      return ref.set(body);
+    });
+  }
+  function initShared() {
+    if (!(window.claude && typeof window.claude.use === "function")) { DBX.loading = false; DBX.failed = true; paintStats(); return; }
+    var timer = setTimeout(function () { DBX.slow = true; paintStats(); }, 10000);
+    function fail() { clearTimeout(timer); DBX.loading = false; DBX.failed = true; paintStats(); }
+    Promise.all([window.claude.use("db"), window.claude.use("user")]).then(function (r) {
+      var db = r[0], user = r[1];
+      if (!db) { fail(); return; }
+      DBX.db = db;
+      return Promise.all([user && user.id ? user.id() : null, user && user.can ? user.can("data.write") : null]).then(function (x) {
+        DBX.uid = x[0];
+        if (x[1] === false) DBX.readOnly = true;
+        var synced = false;
+        db.collection("scores").onSnapshot(function (snap) {
+          if (!snap.metadata.fromCache) { clearTimeout(timer); DBX.fresh = true; DBX.slow = false; }
+          DBX.loading = false;
+          DBX.docs = snap.docs.filter(function (d) { return d.exists; }).map(function (d) { return { id: d.id, d: d.data() }; });
+          paintStats();
+          if (!synced && DBX.fresh && DBX.uid && !DBX.readOnly) {
+            synced = true;
+            var mine = DBX.docs.filter(function (d) { return d.id === DBX.uid; })[0], o = ownPayload();
+            if ((o.pre || o.post) && !(mine && sameScores(mine.d, o))) pushScore();
+          }
+        }, function () { fail(); });
+      });
+    }).catch(fail);
+  }
+
+  /* ---------- router ---------- */
+  var RENDER = { home: pHome, law: pLaw, ethics: pEthics, security: pSecurity, case: pCase, quiz: pQuiz, refs: pRefs };
+  function cur() { var h = (location.hash || "").replace("#", ""); return RENDER[h] ? h : "home"; }
+  function renderNav() {
+    var c = cur();
+    document.getElementById("nav").innerHTML = PAGES.map(function (p) {
+      var done = (p.step && S.done[p.step]) || (p.id === "quiz" && S.done.pre && S.done.post);
+      var lk = false;
+      return '<a href="#' + p.id + '" class="' + (done ? "done " : "") + (lk ? "locked" : "") + '"' + (p.id === c ? ' aria-current="page"' : "") + '>' + ic(p.ic) + '<span>' + p.n + '</span><span class="tick ' + (done ? "ok" : "") + '">' + (lk ? ic("lock") : (done ? ic("check") : "")) + '</span></a>';
+    }).join("");
+    var v = pct();
+    document.getElementById("sidePct").textContent = v + "%";
+    document.querySelector("#sideBar > i").style.width = v + "%";
+    document.getElementById("sideBar").setAttribute("aria-valuenow", v);
+  }
+  function render(scroll) {
+    var c = cur();
+    view.innerHTML = c === "home" ? RENDER[c]() : '<div class="wrap vin">' + RENDER[c]() + '</div>';
+    if (gated(c)) applyPartial(c);
+    renderNav();
+    paintStats();
+    slideZoom(false); slidesPaint();
+    document.title = (PAGES.filter(function (p) { return p.id === c; })[0].en) + " · STORLAW";
+    if (scroll) window.scrollTo(0, 0);
+  }
+  function route() {
+    closeMenu();
+    if (cur() === "quiz" && ui.pending) { startQuiz(ui.pending); ui.pending = null; }
+    else if (cur() !== "quiz" && ui.q.phase !== "menu") { ui.q.phase = "menu"; }
+    render(true);
+  }
+
+  /* ---------- quiz logic ---------- */
+  function startQuiz(t) { ui.q = { phase: "run", type: t, i: 0, ans: new Array(QUIZ[t].qs.length) }; }
+  function submitQuiz() {
+    var qs = QUIZ[ui.q.type].qs, sc = 0;
+    ui.q.ans.forEach(function (a, i) { if (a === qs[i].a) sc++; });
+    S.quiz[ui.q.type] = { score: sc, total: qs.length, answers: ui.q.ans.slice() };
+    if (!S.done[ui.q.type]) S.done[ui.q.type] = true;
+    save();
+    pushScore();
+    ui.q.phase = "result";
+    toast((ui.q.type === "pre" ? "ทำแบบทดสอบก่อนเรียนเสร็จแล้ว" : "ทำแบบทดสอบหลังเรียนเสร็จแล้ว") + " ได้ " + sc + "/" + qs.length + " ข้อ");
+  }
+  var tt;
+  function toast(msg) {
+    var t = document.getElementById("toast");
+    t.innerHTML = ic("check") + "<span>" + msg + "</span>";
+    t.classList.add("on");
+    clearTimeout(tt);
+    tt = setTimeout(function () { t.classList.remove("on"); }, 4200);
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener("keydown", function (e) {
+    if (!document.getElementById("slimg")) return;
+    var t = e.target && e.target.tagName;
+    if (t === "INPUT" || t === "TEXTAREA") return;
+    if (e.key === "Escape") slideZoom(false);
+    else if (e.key === "ArrowLeft") slideMove(-1);
+    else if (e.key === "ArrowRight") slideMove(1);
+  });
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest("[data-act]");
+    if (!el) return;
+    var a = el.getAttribute("data-act"), d = el.dataset;
+    if (a === "startlearn") { location.hash = "law"; return; }
+    if (a === "cqpick") { var st = ui.cq[d.s] || (ui.cq[d.s] = { ans: [null, null, null], retry: false }); st.ans[+d.i] = +d.j; render(false); return; }
+    if (a === "cqretry") { ui.cq[d.s] = { ans: [null, null, null], retry: true }; render(false); return; }
+    if (a === "cqsubmit") {
+      var st2 = ui.cq[d.s], Q = CHAPQ[d.s], sc = 0;
+      Q.forEach(function (q, i) { if (st2.ans[i] === q.a) sc++; });
+      S.chap[d.s] = { score: sc, total: Q.length, answers: st2.ans.slice() };
+      S.done[d.s] = true; st2.retry = false; save();
+      toast("ทำแบบทดสอบท้ายบทเสร็จแล้ว ได้ " + sc + "/" + Q.length + " ข้อ กด \"บทต่อไป\" ได้เลย");
+      render(false);
+      var box = document.getElementById("cq"); if (box && box.scrollIntoView) box.scrollIntoView({ block: "start" });
+      return;
+    }
+    if (a === "pretest") { ui.pending = "pre"; location.hash = "quiz"; if (cur() === "quiz") route(); return; }
+    if (a === "finish") { S.done[d.step] = true; save(); toast("บันทึกความคืบหน้าแล้ว"); location.hash = d.next; if (location.hash.replace("#", "") === d.next) {} return; }
+    if (a === "deck") { ui.sl.d = +d.i; ui.sl.i = 0; render(false); return; }
+    if (a === "slprev") { slideMove(-1); return; }
+    if (a === "slnext") { slideMove(1); return; }
+    if (a === "slgo") { ui.sl.i = +d.i; slidesPaint(); return; }
+    if (a === "slzoom") { slideZoom(true); return; }
+    if (a === "slclose") { slideZoom(false); return; }
+    if (a === "lawtab") { ui.lawTab = +d.i; render(false); return; }
+    if (a === "sectab") { ui.secTab = +d.i; render(false); return; }
+    if (a === "casetab") { ui.caseTab = +d.i; render(false); return; }
+    if (a === "eth") { ui.eth.v = d.v; render(false); return; }
+    if (a === "dec") { ui.dec[d.k] = +d.j; render(false); return; }
+    if (a === "qstart") { startQuiz(d.t); render(true); return; }
+    if (a === "qview") { ui.q = { phase: "result", type: d.t, i: 0, ans: [] }; render(true); return; }
+    if (a === "qmenu" || a === "qquit") { ui.q = { phase: "menu", type: null, i: 0, ans: [] }; render(true); return; }
+    if (a === "qpick") { ui.q.ans[ui.q.i] = +d.j; render(false); return; }
+    if (a === "qgo") { ui.q.i = +d.i; render(false); return; }
+    if (a === "qprev") { if (ui.q.i > 0) ui.q.i--; render(false); return; }
+    if (a === "qnext") { if (ui.q.i < QUIZ[ui.q.type].qs.length - 1) ui.q.i++; render(false); return; }
+    if (a === "qsubmit") { submitQuiz(); render(true); return; }
+  });
+  window.addEventListener("hashchange", route);
+
+  /* menu */
+  var side = document.getElementById("side"), scrim = document.getElementById("scrim"), mb = document.getElementById("menuBtn");
+  function closeMenu() { side.classList.remove("open"); scrim.classList.remove("on"); mb.setAttribute("aria-expanded", "false"); }
+  mb.addEventListener("click", function () { var o = side.classList.toggle("open"); scrim.classList.toggle("on", o); mb.setAttribute("aria-expanded", String(o)); });
+  scrim.addEventListener("click", closeMenu);
+
+  /* theme */
+  var themeIcon = document.getElementById("themeIcon"), themeTxt = document.getElementById("themeTxt");
+  function isDark() { var t = document.documentElement.getAttribute("data-theme"); if (t) return t === "dark"; return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches; }
+  function paintTheme() { var d = isDark(); themeIcon.innerHTML = d ? P.sun : P.moon; themeTxt.textContent = d ? "โหมดสว่าง" : "โหมดมืด"; }
+  try { var t0 = localStorage.getItem(THEME); if (t0) document.documentElement.setAttribute("data-theme", t0); } catch (e) {}
+  document.getElementById("themeBtn").addEventListener("click", function () {
+    var n = isDark() ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", n);
+    try { localStorage.setItem(THEME, n); } catch (e) {}
+    paintTheme();
+  });
+  paintTheme();
+
+  /* reset (two-step, no confirm dialog) */
+  var rb = document.getElementById("resetBtn"), rt;
+  rb.addEventListener("click", function () {
+    if (rb.dataset.arm === "1") {
+      S = { done: {}, quiz: {}, chap: {} }; ui.cq = {}; save(); ui.q = { phase: "menu", type: null, i: 0, ans: [] }; pushScore();
+      rb.dataset.arm = ""; rb.textContent = "รีเซ็ต"; toast("รีเซ็ตความคืบหน้าและคะแนนแล้ว"); render(false); return;
+    }
+    rb.dataset.arm = "1"; rb.textContent = "กดอีกครั้งเพื่อยืนยัน";
+    clearTimeout(rt); rt = setTimeout(function () { rb.dataset.arm = ""; rb.textContent = "รีเซ็ต"; }, 4000);
+  });
+
+  /* ---------- cursor-following emboss effect (mouse only) ---------- */
+  function initFx() {
+    var mm = window.matchMedia;
+    if (!mm || !mm("(hover: hover) and (pointer: fine)").matches || mm("(prefers-reduced-motion: reduce)").matches) return;
+    var SEL = ".card,.topic,.btn,.tab,.opt,.choice,.tile,.hero-box,.banner,.credit";
+    var VARS = ["--rx", "--ry", "--mx", "--my", "--sx", "--sy"];
+    var glow = document.createElement("div");
+    glow.className = "cursor-glow"; glow.setAttribute("aria-hidden", "true");
+    document.body.appendChild(glow);
+    var cur = null, raf = 0, last = null;
+    function off(el) {
+      if (!el) return;
+      el.classList.remove("fx-on");
+      VARS.forEach(function (v) { el.style.removeProperty(v); });
+    }
+    function reset() { off(cur); cur = null; glow.style.opacity = "0"; last = null; }
+    function frame() {
+      raf = 0;
+      var e = last;
+      if (!e) return;
+      glow.style.opacity = "1";
+      glow.style.transform = "translate3d(" + e.clientX + "px," + e.clientY + "px,0)";
+      var t = e.target && e.target.closest ? e.target.closest(SEL) : null;
+      if (t && (t.disabled || t.classList.contains("is-locked") || t.closest(".slides") || t.offsetHeight > 460)) t = null;
+      if (t !== cur) {
+        off(cur);
+        cur = t;
+        if (cur) {
+          cur.classList.add("fx");
+          if (!cur.querySelector(":scope > .glint")) {
+            var g = document.createElement("i");
+            g.className = "glint"; g.setAttribute("aria-hidden", "true");
+            cur.appendChild(g);
+          }
+          cur.classList.add("fx-on");
+        }
+      }
+      if (!cur) return;
+      var r = cur.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      var max = Math.max(1.5, Math.min(7, 2200 / Math.max(r.width, r.height)));
+      cur.style.setProperty("--rx", ((0.5 - py) * 2 * max).toFixed(2) + "deg");
+      cur.style.setProperty("--ry", ((px - 0.5) * 2 * max).toFixed(2) + "deg");
+      cur.style.setProperty("--mx", (e.clientX - r.left).toFixed(0) + "px");
+      cur.style.setProperty("--my", (e.clientY - r.top).toFixed(0) + "px");
+      cur.style.setProperty("--sx", (-(px - 0.5) * 18).toFixed(1) + "px");
+      cur.style.setProperty("--sy", (14 + (py - 0.5) * 10).toFixed(1) + "px");
+    }
+    document.addEventListener("pointermove", function (e) {
+      if (e.pointerType === "touch") return;
+      last = e;
+      if (!raf) raf = requestAnimationFrame(frame);
+    }, { passive: true });
+    document.documentElement.addEventListener("pointerleave", reset);
+    window.addEventListener("blur", reset);
+    window.addEventListener("scroll", function () { off(cur); cur = null; }, { passive: true });
+  }
+
+  route();
+  initShared();
+  initFx();
+})();
+</script>
+
+
+</body></html>

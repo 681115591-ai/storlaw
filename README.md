@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/35775487/README.md)
 # STORLAW
 
 เว็บเรียนรู้ภาษาไทย รายวิชา DBT467 เรื่องการซื้อขายออนไลน์อย่างปลอดภัยและการคุ้มครองข้อมูลส่วนบุคคล
